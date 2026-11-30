@@ -1,6 +1,7 @@
 import { Text, TextInput, View, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
+// Renders the optional expense description input.
 export default function ExpenseDescriptionField({ editing = false, description, setDescription, saving }) {
   const styles = editing ? editStyles : addStyles;
   return <>
@@ -15,6 +16,7 @@ export default function ExpenseDescriptionField({ editing = false, description, 
               <Text style={styles.description2}>Optional</Text>
             </View>
             <View style={editing ? styles.amount : styles.description3}>
+              {/* Editable input controlled by the parent screen */}
               <TextInput
                 style={styles.layout3}
                 placeholder="What did you spend on?"

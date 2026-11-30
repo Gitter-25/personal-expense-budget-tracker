@@ -9,11 +9,13 @@ import SignupScreen from "./src/screens/SignupScreen";
 import ProfileScreen from "./src/screens/ProfileScreen";
 import EditExpenseScreen from "./src/screens/EditExpenseScreen";
 const Stack = createNativeStackNavigator();
+// Chooses guest or authenticated navigation based on session state.
 function Root() {
   const { user, loading, error, loadSession } = useAuth();
   if (loading || error) return <View style={{flex:1,justifyContent:"center",alignItems:"center",backgroundColor:"#F4F9FF"}}>
     {loading ? <ActivityIndicator color="#1677F2"/> : <><Text>{error}</Text><TouchableOpacity onPress={loadSession}><Text>Retry</Text></TouchableOpacity></>}
   </View>;
+  // Switch between authenticated screens and guest screens.
   return <NavigationContainer><Stack.Navigator screenOptions={{headerShown:false}}>
     {user ? <Stack.Group navigationKey={user.id}>
       <Stack.Screen name="Main" component={Tabs}/>
@@ -25,6 +27,8 @@ function Root() {
     </Stack.Group>}
   </Stack.Navigator></NavigationContainer>;
 }
+// Wraps the application in safe area and authentication providers.
 export default function App() {
+  // Root providers make safe areas and authentication available throughout the app.
   return <SafeAreaProvider><AuthProvider><Root/></AuthProvider></SafeAreaProvider>;
 }

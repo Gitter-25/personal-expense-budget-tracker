@@ -11,23 +11,32 @@ import { useAuth } from "../context/AuthContext";
 import { getExpenseById, updateExpense } from "../storage/expenseStorage";
 import { getCategoryOptions, toScreenExpense } from "../utils/finance";
 
+// Loads an existing expense and saves changes.
 export default function EditExpenseScreen() {
   // Screen state and navigation.
   const navigation = useNavigation();
   const { user } = useAuth();
   const { id } = useRoute().params ?? {};
 
+  // State: stores amount for this screen.
   const [amount, setAmount] = useState("");
+  // State: stores description for this screen.
   const [description, setDescription] = useState("");
+  // State: stores category id for this screen.
   const [categoryId, setCategoryId] = useState("");
+  // State: stores categories for this screen.
   const [categories, setCategories] = useState([]);
   const [originalExpense, setOriginalExpense] =
     useState(null);
 
+  // State: stores loading for this screen.
   const [loading, setLoading] = useState(true);
+  // State: stores saving for this screen.
   const [saving, setSaving] = useState(false);
 
+  // Runs the loading logic when the screen mounts or its dependencies change.
   useEffect(() => {
+    // Loads the selected expense and its categories.
     async function loadExpense() {
       if (!id) {
         Alert.alert("Missing expense", "Expense ID is missing.", [
@@ -86,6 +95,7 @@ export default function EditExpenseScreen() {
     loadExpense();
   }, [id]);
 
+  // Updates the amount input using the accepted numeric format.
   const handleAmountChange = (value) => {
     const cleanedValue = value.replace(",", ".");
 
@@ -94,6 +104,7 @@ export default function EditExpenseScreen() {
     }
   }
 
+  // Checks whether the form differs from the original record.
   const hasChanges = useMemo(() => {
     if (!originalExpense) {
       return false;
@@ -106,6 +117,7 @@ export default function EditExpenseScreen() {
     );
   }, [amount, description, categoryId, originalExpense]);
 
+  // Validates and saves the current form changes.
   async function handleSave() {
     if (saving) return;
 
@@ -203,6 +215,7 @@ export default function EditExpenseScreen() {
         >
           {/* Header */}
           <View style={styles.header}>
+            {/* Back button */}
             <TouchableOpacity
               style={styles.header2}
               onPress={() => navigation.goBack()}
@@ -223,10 +236,14 @@ export default function EditExpenseScreen() {
             </View>
           </View>
 
+          {/* Amount input field */}
           <ExpenseAmountField editing amount={amount} handleAmountChange={handleAmountChange} saving={saving} />
+        {/* Category selection buttons */}
         <ExpenseCategorySelector editing categories={categories} categoryId={categoryId} setCategoryId={setCategoryId} saving={saving} />
+        {/* Optional expense description field */}
         <ExpenseDescriptionField editing description={description} setDescription={setDescription} saving={saving} />
         {/* Save */}
+          {/* Save or navigation button */}
           <TouchableOpacity
             disabled={saving || !hasChanges}
             onPress={handleSave}

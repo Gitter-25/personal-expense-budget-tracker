@@ -1,2 +1,18 @@
-# Phase 7 Android testing
-Run npm install (manifest changed; regenerate lockfile), npx expo-doctor, npx expo start --clear. Rebuild native dev client if needed. Test signup, wrong password, duplicate email, restart, logout, two accounts, add/edit/delete expense, monthly budget, chart across month boundary, profile editing, all navigation and airplane mode. Existing remote records are not imported. No external API. Review UI against original screenshots. Lockfile and runtime tests pending.
+# Phase 7 — Functional testing
+
+User-reported iPhone / Expo Go tests completed November 30, 2026.
+
+| Milestone | Result |
+|---|---|
+| SDK compatibility and startup | Passed; Expo Doctor 20/20 before final cleanup |
+| Registration and login | Passed; duplicate and wrong-password rejection verified |
+| Session persistence and logout | Passed |
+| Expense CRUD and restart persistence | All five tests passed |
+| Budget set, calculate, update, exceed and persist | All five tests passed |
+| Dashboard and statistics | All eight tests passed, including icon and chart fixes |
+| Profile, navigation and account isolation | All six tests passed |
+| Offline core operations and persistence | All ten tests passed |
+
+Measured password hashing on the test iPhone: 600,000 iterations took 131231 ms; new 10,000-iteration accounts took about 2186–2192 ms. This is a classroom-only security tradeoff.
+
+Offline tests were performed after loading the Expo Go bundle. Standalone offline cold start, Android and browser regression testing are not confirmed. Final comment/diagnostic cleanup requires a smoke test.

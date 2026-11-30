@@ -6,15 +6,21 @@ import { useNavigation } from "@react-navigation/native";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 
+// Displays account settings and logout controls.
 export default function SettingsScreen() {
   // Screen state and navigation.
   const navigation = useNavigation();
   const { user, signOut } = useAuth();
+  // State: stores email for this screen.
   const [email, setEmail] = useState("");
+  // State: stores loading user for this screen.
   const [loadingUser, setLoadingUser] = useState(true);
+  // State: stores user load failed for this screen.
   const [userLoadFailed, setUserLoadFailed] = useState(false);
+  // State: stores logging out for this screen.
   const [loggingOut, setLoggingOut] = useState(false);
 
+  // Loads the current account information into screen state.
   const loadUser = useCallback(async () => {
     try {
       setLoadingUser(true);
@@ -35,10 +41,12 @@ export default function SettingsScreen() {
     }
   }, [user]);
 
+  // Runs the loading logic when the screen mounts or its dependencies change.
   useEffect(() => {
     loadUser();
   }, [loadUser]);
 
+  // Confirms logout and clears the session.
   function handleLogout() {
     if (loggingOut) return;
 
@@ -118,6 +126,7 @@ export default function SettingsScreen() {
                   <Text style={styles.account8}>
                     Unable to load account.
                   </Text>
+                  {/* Retry loading account button */}
                   <TouchableOpacity
                     style={styles.account9}
                     onPress={loadUser}
@@ -140,6 +149,7 @@ export default function SettingsScreen() {
           </View>
 
           {/* Profile */}
+          {/* Open profile button */}
           <TouchableOpacity
             style={styles.profile}
             onPress={() => navigation.navigate("Profile")}
@@ -183,6 +193,7 @@ export default function SettingsScreen() {
         </View>
 
         {/* Logout */}
+        {/* Logout button */}
         <TouchableOpacity
           style={[styles.logout, loggingOut ? styles.logoutState : styles.logoutState2]}
           onPress={handleLogout}

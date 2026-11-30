@@ -7,6 +7,7 @@ import BudgetScreen from "../screens/BudgetScreen";
 import SettingsScreen from "../screens/SettingsScreen";
 const Tabs = createBottomTabNavigator();
 
+// Defines the five main bottom navigation tabs.
 export default function TabsLayout() {
   return (
     <Tabs.Navigator

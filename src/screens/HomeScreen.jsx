@@ -10,6 +10,7 @@ import { getExpenses, deleteExpense } from "../storage/expenseStorage";
 import { getMonthlyBudget } from "../storage/budgetStorage";
 import { getCategoryOptions, toScreenExpense } from "../utils/finance";
 
+// Formats a saved date for display.
 const formatExpenseDate = (date) => {
   const [year, month, day] = date.split("-").map(Number);
 
@@ -24,15 +25,21 @@ const formatExpenseDate = (date) => {
   }).format(new Date(year, month - 1, day));
 };
 
+// Displays the monthly summary and recent expenses.
 export default function HomeScreen() {
   // Screen state and navigation.
   const navigation = useNavigation();
   const { user } = useAuth();
+  // State: stores expenses for this screen.
   const [expenses, setExpenses] = useState([]);
+  // State: stores loading expenses for this screen.
   const [loadingExpenses, setLoadingExpenses] = useState(true);
+  // State: stores refreshing for this screen.
   const [refreshing, setRefreshing] = useState(false);
+  // State: stores monthly budget for this screen.
   const [monthlyBudget, setMonthlyBudget] = useState(0);
 
+  // Calculates monthly spending whenever expenses change.
   const monthlySpent = useMemo(() => {
     return expenses.reduce(
       (total, expense) => total + Number(expense.amount),
@@ -52,6 +59,7 @@ export default function HomeScreen() {
 
   const recentExpenses = expenses.slice(0, 5);
 
+  // Reads expenses, categories and budget, then filters the current month.
   const loadExpenses = useCallback(async (showLoading = true) => {
     try {
       if (showLoading) {
@@ -92,6 +100,7 @@ export default function HomeScreen() {
     }
   }, []);
 
+  // Reloads data when the user pulls down to refresh.
   const handleRefresh = useCallback(async () => {
     try {
       setRefreshing(true);
@@ -101,6 +110,7 @@ export default function HomeScreen() {
     }
   }, [loadExpenses]);
 
+  // Confirms deletion and removes the expense from storage and state.
   function handleDeleteExpense(expenseId) {
     Alert.alert(
       "Delete Expense",
@@ -136,10 +146,12 @@ export default function HomeScreen() {
     );
   }
 
+  // Navigates to the edit screen with the expense ID.
   function handleEditExpense(expense) {
     navigation.navigate("EditExpense", { id: expense.id });
   }
 
+  // Refreshes local data whenever this screen gains focus.
   useFocusEffect(
     useCallback(() => {
       loadExpenses();
@@ -171,6 +183,7 @@ export default function HomeScreen() {
             </View>
             <Text style={styles.topBarTitle}>Home</Text>
           </View>
+          {/* Settings shortcut button */}
           <TouchableOpacity
             style={styles.settingsButton}
             onPress={() => navigation.navigate("Settings")}
@@ -322,6 +335,7 @@ export default function HomeScreen() {
             <Text style={styles.recentExpenseList_expenseContent6}>
               Add your first expense and it will appear here.
             </Text>
+            {/* Add expense button */}
             <TouchableOpacity
               style={styles.recentExpenseList_expenseContent7}
               onPress={() => navigation.navigate("AddExpense")}
@@ -385,6 +399,7 @@ export default function HomeScreen() {
                     </View>
                   </View>
                   <View style={styles.recentExpenseList_expenseContent22}>
+                    {/* Edit expense button */}
                     <TouchableOpacity
                       style={styles.recentExpenseList_expenseContent23}
                       onPress={() => handleEditExpense(expense)}
@@ -401,6 +416,7 @@ export default function HomeScreen() {
                         Edit
                       </Text>
                     </TouchableOpacity>
+                    {/* Delete expense button */}
                     <TouchableOpacity
                       style={styles.recentExpenseList_expenseContent25}
                       onPress={() => handleDeleteExpense(expense.id)}

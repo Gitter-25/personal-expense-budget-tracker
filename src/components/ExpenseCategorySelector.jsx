@@ -1,6 +1,7 @@
 import { ActivityIndicator, Text, TouchableOpacity, View, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
+// Renders selectable expense categories and loading states.
 export default function ExpenseCategorySelector({ editing = false, loadCategories, categories, categoryId, setCategoryId, saving, loadingCategories = false }) {
   const styles = editing ? editStyles : addStyles;
   return <>

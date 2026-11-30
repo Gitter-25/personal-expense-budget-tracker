@@ -1,6 +1,7 @@
 import { View, StyleSheet } from "react-native";
 
 // Shared decorative background for all screens.
+// Renders the decorative background for the selected screen.
 export default function Background({ screen }) {
   const circles = screenCircles[screen];
   return (

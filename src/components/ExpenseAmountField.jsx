@@ -1,5 +1,6 @@
 import { Text, TextInput, View, StyleSheet } from "react-native";
 
+// Renders the shared expense amount input.
 export default function ExpenseAmountField({ editing = false, amount, handleAmountChange, saving }) {
   const styles = editing ? editStyles : addStyles;
   return <>
@@ -19,6 +20,7 @@ export default function ExpenseAmountField({ editing = false, amount, handleAmou
                 ₱
               </Text>
               <View style={styles.inputDivider} />
+              {/* Editable input controlled by the parent screen */}
               <TextInput
                 style={styles.amountInput}
                 placeholder="0.00"

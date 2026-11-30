@@ -7,19 +7,27 @@ import { useEffect, useState } from "react";
 import { restoreSession } from "../storage/sessionStorage";
 import { updateUserName } from "../storage/userStorage";
 
+// Displays and updates the account profile.
 export default function ProfileScreen() {
   // Screen state and navigation.
   const navigation = useNavigation();
+  // State: stores email for this screen.
   const [email, setEmail] = useState("");
+  // State: stores full name for this screen.
   const [fullName, setFullName] = useState("");
+  // State: stores original full name for this screen.
   const [originalFullName, setOriginalFullName] = useState("");
+  // State: stores loading for this screen.
   const [loading, setLoading] = useState(true);
+  // State: stores saving for this screen.
   const [saving, setSaving] = useState(false);
 
+  // Runs the loading logic when the screen mounts or its dependencies change.
   useEffect(() => {
     loadProfile();
   }, []);
 
+  // Reads the saved account profile.
   async function loadProfile() {
     try {
       setLoading(true);
@@ -54,6 +62,7 @@ export default function ProfileScreen() {
     }
   }
 
+  // Validates and saves the current form changes.
   async function handleSave() {
     if (saving) return;
 
@@ -150,6 +159,7 @@ export default function ProfileScreen() {
         >
           {/* Header */}
           <View style={styles.header}>
+            {/* Back button */}
             <TouchableOpacity
               style={styles.header2}
               onPress={() => navigation.goBack()}
@@ -196,6 +206,7 @@ export default function ProfileScreen() {
             <View style={styles.email2}>
               <Ionicons name="mail-outline" size={21} color="#8AA0BB" />
               <View style={styles.email3} />
+              {/* Read-only email field */}
               <TextInput
                 style={styles.layout2}
                 value={email}
@@ -209,6 +220,7 @@ export default function ProfileScreen() {
             <View style={styles.email4}>
               <Ionicons name="person-outline" size={21} color="#6EA8F4" />
               <View style={styles.email3} />
+              {/* Full name input field */}
               <TextInput
                 style={styles.layout3}
                 placeholder="Enter your full name"
@@ -229,6 +241,7 @@ export default function ProfileScreen() {
             </Text>
 
             {/* Save */}
+            {/* Save or navigation button */}
             <TouchableOpacity
               style={[styles.save, saving
                   ? styles.saveState

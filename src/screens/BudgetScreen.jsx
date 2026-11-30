@@ -8,14 +8,19 @@ import { useCallback, useMemo, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { getMonthlyBudget, saveMonthlyBudget } from "../storage/budgetStorage";
 
+// Displays and saves the current monthly budget.
 export default function BudgetScreen() {
   // Screen state and navigation.
   const navigation = useNavigation();
   const { user } = useAuth();
+  // State: stores budget for this screen.
   const [budget, setBudget] = useState("");
+  // State: stores saving for this screen.
   const [saving, setSaving] = useState(false);
+  // State: stores loading budget for this screen.
   const [loadingBudget, setLoadingBudget] = useState(true);
 
+  // Formats the current month label.
   const currentMonthLabel = useMemo(() => {
     return new Date().toLocaleDateString("en-PH", {
       month: "long",
@@ -23,6 +28,7 @@ export default function BudgetScreen() {
     });
   }, []);
 
+  // Returns the current month key for budget storage.
   function getCurrentMonth() {
     const now = new Date();
 
@@ -32,6 +38,7 @@ export default function BudgetScreen() {
     )}-01`;
   }
 
+  // Reads the saved monthly budget.
   const loadBudget = useCallback(async () => {
     try {
       setLoadingBudget(true);
@@ -61,12 +68,14 @@ export default function BudgetScreen() {
     }
   }, []);
 
+  // Refreshes local data whenever this screen gains focus.
   useFocusEffect(
     useCallback(() => {
       loadBudget();
     }, [loadBudget]),
   );
 
+  // Updates the budget amount input.
   function handleBudgetChange(value) {
     const cleanedValue = value.replace(",", ".");
 
@@ -75,6 +84,7 @@ export default function BudgetScreen() {
     }
   }
 
+  // Validates and saves the current form changes.
   async function handleSave() {
     if (saving) return;
 
@@ -156,6 +166,7 @@ export default function BudgetScreen() {
                 </Text>
               </View>
             </View>
+            {/* Settings shortcut button */}
             <TouchableOpacity
               style={styles.topBrandRow6}
               onPress={() => navigation.navigate("Settings")}
@@ -220,6 +231,7 @@ export default function BudgetScreen() {
                   ₱
                 </Text>
                 <View style={styles.budgetCard11} />
+                {/* Budget amount input field */}
                 <TextInput
                   style={styles.layout2}
                   value={budget}
@@ -238,6 +250,7 @@ export default function BudgetScreen() {
             <Text style={styles.budgetCard12}>
               Enter 0 if you do not want to set a spending limit for this month.
             </Text>
+            {/* Save or navigation button */}
             <TouchableOpacity
               style={[styles.budgetCard13, saving || loadingBudget ? styles.budgetCardState : styles.budgetCardState2]}
               onPress={handleSave}

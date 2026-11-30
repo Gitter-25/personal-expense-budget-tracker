@@ -3,7 +3,9 @@ import { pbkdf2Async } from "@noble/hashes/pbkdf2";
 import { sha256 } from "@noble/hashes/sha256";
 import { bytesToHex, hexToBytes } from "@noble/hashes/utils";
 
-const ITERATIONS = 600000;
+// Classroom prototype only: reduced work factor for Expo Go testing.
+// Production applications require a stronger password KDF configuration.
+const ITERATIONS = 10000;
 
 // Derive a password hash using a unique salt and repeated hashing.
 async function derive(password, salt, iterations) {
@@ -23,7 +25,10 @@ export async function createPassword(password) {
 }
 
 export async function verifyPassword(password, stored) {
+  const started = Date.now();
+  if (__DEV__) console.log("[Login] Verifying password");
   const hash = await derive(password, stored.salt, stored.iterations);
+  if (__DEV__) console.log("[Login] Verification hash complete in", Date.now() - started, "ms");
   if (hash.length !== stored.passwordHash.length) return false;
   let difference = 0;
   for (let i = 0; i < hash.length; i++) {

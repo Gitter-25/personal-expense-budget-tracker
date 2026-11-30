@@ -347,9 +347,7 @@ export default function HomeScreen() {
                   <View style={styles.recentExpenseList_expenseContent12}>
                     <View style={styles.recentExpenseList_expenseContent13}>
                       <View style={styles.recentExpenseList_expenseContent14}>
-                        <Text style={styles.recentExpenseList_expenseContent15}>
-                          {expense.category?.icon ?? "💰"}
-                        </Text>
+                        <Ionicons name={expense.category?.icon || "wallet-outline"} size={26} color="#B7791F" />
                       </View>
                       <View style={styles.recentExpenseList_pesotrackBranding3}>
                         <Text

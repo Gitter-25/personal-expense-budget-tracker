@@ -8,15 +8,21 @@ import { useNavigation } from "@react-navigation/native";
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 
+// Displays the local account login form.
 export default function LoginScreen() {
   // Screen state and navigation.
   const navigation = useNavigation();
   const { signIn } = useAuth();
+  // State: stores email for this screen.
   const [email, setEmail] = useState("");
+  // State: stores password for this screen.
   const [password, setPassword] = useState("");
+  // State: stores loading for this screen.
   const [loading, setLoading] = useState(false);
+  // State: stores show password for this screen.
   const [showPassword, setShowPassword] = useState(false);
 
+  // Validates credentials and starts the local session.
   async function handleLogin() {
     if (loading) return;
 
@@ -35,14 +41,12 @@ export default function LoginScreen() {
 
       // Verify local credentials and persist the session.
       await signIn(trimmedEmail, password);
-      if (__DEV__) console.log("[Login] Sign-in complete");
     } catch (error) {
       const message =
         error instanceof Error
           ? error.message
           : "An unexpected error occurred.";
 
-      if (__DEV__) console.log("[Login] Failed:", message);
       Alert.alert("Login failed", message);
     } finally {
       setLoading(false);
@@ -98,8 +102,11 @@ export default function LoginScreen() {
               </Text>
             </View>
 
+            {/* Email input field */}
             <InputField label="Email" icon="mail-outline" placeholder="Enter your email" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" textContentType="emailAddress" value={email} onChangeText={setEmail} editable={!loading} returnKeyType="next" accessibilityLabel="Email address" />
+            {/* Password input field */}
             <InputField label="Password" icon="lock-closed-outline" visible={showPassword} onToggle={() => setShowPassword(v => !v)} bottom={28} placeholder="Enter your password" autoCapitalize="none" autoCorrect={false} autoComplete="password" textContentType="password" value={password} onChangeText={setPassword} editable={!loading} returnKeyType="done" onSubmitEditing={handleLogin} />
+            {/* Login button */}
             <Button title="Login" busyTitle="Logging in..." loading={loading} onPress={handleLogin} />
 
             {/* Signup */}
@@ -107,6 +114,7 @@ export default function LoginScreen() {
               <Text style={styles.signup2}>
                 Don't have an account?{" "}
               </Text>
+              {/* Create account link */}
               <TouchableOpacity
                 onPress={() => navigation.navigate("Signup")}
                 disabled={loading}

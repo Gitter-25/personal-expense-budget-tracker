@@ -10,20 +10,29 @@ import { useAuth } from "../context/AuthContext";
 import { addExpense } from "../storage/expenseStorage";
 import { getCategoryOptions } from "../utils/finance";
 
+// Displays the form for recording a new expense.
 export default function AddExpenseScreen() {
   // Screen state and navigation.
   const { user } = useAuth();
+  // State: stores amount for this screen.
   const [amount, setAmount] = useState("");
+  // State: stores description for this screen.
   const [description, setDescription] = useState("");
+  // State: stores category id for this screen.
   const [categoryId, setCategoryId] = useState("");
+  // State: stores categories for this screen.
   const [categories, setCategories] = useState([]);
+  // State: stores loading categories for this screen.
   const [loadingCategories, setLoadingCategories] = useState(true);
+  // State: stores saving for this screen.
   const [saving, setSaving] = useState(false);
 
+  // Runs the loading logic when the screen mounts or its dependencies change.
   useEffect(() => {
     loadCategories();
   }, []);
 
+  // Loads the user's available expense categories.
   async function loadCategories() {
     try {
       setLoadingCategories(true);
@@ -41,6 +50,7 @@ export default function AddExpenseScreen() {
     }
   }
 
+  // Returns today's local date for a new expense.
   function getLocalDate() {
     const now = new Date();
 
@@ -51,6 +61,7 @@ export default function AddExpenseScreen() {
     return `${year}-${month}-${day}`;
   }
 
+  // Updates the amount input using the accepted numeric format.
   function handleAmountChange(value) {
     // Allow numbers with a maximum of two decimal places.
     const cleanedValue = value.replace(",", ".");
@@ -60,6 +71,7 @@ export default function AddExpenseScreen() {
     }
   }
 
+  // Validates and saves a new expense to local storage.
   async function handleSaveExpense() {
     if (saving) return;
 
@@ -139,10 +151,14 @@ export default function AddExpenseScreen() {
             </View>
           </View>
 
+          {/* Amount input field */}
           <ExpenseAmountField amount={amount} handleAmountChange={handleAmountChange} saving={saving} />
+        {/* Category selection buttons */}
         <ExpenseCategorySelector loadCategories={loadCategories} categories={categories} categoryId={categoryId} setCategoryId={setCategoryId} saving={saving} loadingCategories={loadingCategories} />
+        {/* Optional expense description field */}
         <ExpenseDescriptionField description={description} setDescription={setDescription} saving={saving} />
         {/* Save */}
+          {/* Save or navigation button */}
           <TouchableOpacity
             style={[styles.saveButton, saving || loadingCategories ? styles.disabledButton : styles.enabledButton]}
             onPress={handleSaveExpense}

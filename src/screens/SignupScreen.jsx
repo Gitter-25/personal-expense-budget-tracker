@@ -8,19 +8,29 @@ import { useNavigation } from "@react-navigation/native";
 import { useState } from "react";
 import { registerUser } from "../storage/userStorage";
 
+// Displays the local account registration form.
 export default function SignupScreen() {
   // Screen state and navigation.
   const navigation = useNavigation();
+  // State: stores name for this screen.
   const [name, setName] = useState("");
+  // State: stores email for this screen.
   const [email, setEmail] = useState("");
+  // State: stores password for this screen.
   const [password, setPassword] = useState("");
+  // State: stores confirm password for this screen.
   const [confirmPassword, setConfirmPassword] = useState("");
+  // State: stores loading for this screen.
   const [loading, setLoading] = useState(false);
+  // State: stores form error for this screen.
   const [formError, setFormError] = useState("");
 
+  // State: stores show password for this screen.
   const [showPassword, setShowPassword] = useState(false);
+  // State: stores show confirm password for this screen.
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
+  // Validates registration fields and creates a local account.
   async function handleSignup() {
     if (loading) return;
     Keyboard.dismiss();
@@ -51,11 +61,9 @@ export default function SignupScreen() {
 
     try {
       setLoading(true);
-      if (__DEV__) console.log("[Signup] Form validation passed");
 
       // Register locally; no email confirmation or internet is required.
       await registerUser({ name, email: trimmedEmail, password, confirmPassword });
-      if (__DEV__) console.log("[Signup] Registration complete");
       Alert.alert("Account created", "You can now log in.", [
         { text: "Go to Login", onPress: () => navigation.goBack() },
       ]);
@@ -66,7 +74,6 @@ export default function SignupScreen() {
           ? error.message
           : "An unexpected error occurred.";
 
-      if (__DEV__) console.log("[Signup] Registration failed:", message);
       setFormError(message);
       Alert.alert("Registration failed", message);
     } finally {
@@ -124,12 +131,17 @@ export default function SignupScreen() {
               </Text>
             </View>
 
+            {/* Full Name input field */}
             <InputField label="Full Name" icon="person-outline" placeholder="Enter your full name" autoCapitalize="words" autoCorrect={false} autoComplete="name" textContentType="name" value={name} onChangeText={setName} editable={!loading} returnKeyType="next" />
+            {/* Email input field */}
             <InputField label="Email" icon="mail-outline" placeholder="Enter your email" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" textContentType="emailAddress" value={email} onChangeText={setEmail} editable={!loading} returnKeyType="next" accessibilityLabel="Email address" />
+            {/* Password input field */}
             <InputField label="Password" icon="lock-closed-outline" visible={showPassword} onToggle={() => setShowPassword(v => !v)} bottom={20} placeholder="Create a password" autoCapitalize="none" autoCorrect={false} autoComplete="new-password" textContentType="newPassword" value={password} onChangeText={setPassword} editable={!loading} returnKeyType="next"  />
+            {/* Confirm Password input field */}
             <InputField label="Confirm Password" icon="shield-checkmark-outline" visible={showConfirmPassword} onToggle={() => setShowConfirmPassword(v => !v)} bottom={12} placeholder="Confirm your password" autoCapitalize="none" autoCorrect={false} autoComplete="new-password" textContentType="newPassword" value={confirmPassword} onChangeText={setConfirmPassword} editable={!loading} returnKeyType="done" />
             <Text style={styles.confirmPassword2}>Password must contain at least 8 characters.</Text>
             {formError !== "" && <Text style={styles.formError}>{formError}</Text>}
+            {/* Create Account button */}
             <Button title="Create Account" busyTitle="Creating account..." loading={loading} onPress={handleSignup} />
 
             {/* Login link */}
@@ -137,6 +149,7 @@ export default function SignupScreen() {
               <Text style={styles.loginLink2}>
                 Already have an account?{" "}
               </Text>
+              {/* Back button */}
               <TouchableOpacity
                 onPress={() => navigation.goBack()}
                 disabled={loading}

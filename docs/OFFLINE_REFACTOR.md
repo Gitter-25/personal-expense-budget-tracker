@@ -1,15 +1,7 @@
-# Offline foundation
+# Offline architecture
 
-This replaces the earlier foundation proposal. No screens are connected yet.
-On Android install compatible dependencies with:
-```powershell
-npx expo install --fix
-npx expo install expo-crypto expo-secure-store
-npm install @noble/hashes@1.8.0
-npx expo-doctor
-```
-Dependency lockfile changes must be generated and verified locally. SecureStore targets native Android/iOS, not web.
-The password utility uses salted PBKDF2-SHA256 (600,000 iterations); benchmark on the target device.
-AsyncStorage is not encrypted and local account separation is not a security boundary against device tampering.
-Existing Supabase data is not imported. Existing screens still use Supabase.
-Next milestone: connect authentication and navigation, then migrate expense screens and test persistence.
+The former Supabase-backed prototype was migrated to local JavaScript/JSX screens, React Navigation and AsyncStorage. Existing remote records are not imported. No remote backend or external API is used.
+
+User, category, expense and budget records are stored locally as JSON. Storage helpers serialize list updates. Authentication uses salted PBKDF2-SHA256 hashes and stores the iteration count per account. Native session IDs are stored in Expo SecureStore; web uses AsyncStorage.
+
+New accounts use 10,000 iterations for classroom testing, not production security. AsyncStorage is unencrypted; account isolation is application-level only. Core offline behavior was tested on iPhone after the bundle loaded; standalone offline startup is unverified.

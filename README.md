@@ -1,304 +1,53 @@
-# PesoTrack 💰
+# PesoTrack — Offline Expense and Budget Tracker
 
-**Plan today. Build tomorrow.**
-
-PesoTrack is a personal expense and budget tracking mobile application built with React Native and Expo. It helps users record daily expenses, manage a monthly budget, monitor spending habits, and view simple financial statistics.
-
-This project was developed as a school project using modern mobile development technologies and Supabase as the backend.
-
----
+PesoTrack is a React Native / Expo academic mobile application for recording expenses, setting monthly budgets and reviewing spending. Core operations use local storage rather than a remote backend.
 
 ## Features
+- Local email/password registration, login, logout and persistent sessions.
+- User-specific expense creation, viewing, editing and deletion.
+- Default categories: Food, Transport, Shopping and Bills.
+- Monthly budget, remaining balance and spending progress.
+- Monthly statistics, seven-day chart and category breakdown.
+- Profile name editing and persistent local records.
 
-### Authentication
-
-- Email and password registration
-- Secure user login
-- Logout functionality
-- Persistent user sessions
-- User-specific data
-
-### Expense Management
-
-- Add expenses
-- Edit existing expenses
-- Delete expenses
-- Categorize expenses
-- Add optional descriptions
-- Support for decimal/centavo amounts
-- Monthly expense tracking
-
-### Expense Categories
-
-Default categories are automatically provided for new users:
-
-- 🍔 Food
-- 🚗 Transport
-- 🛍️ Shopping
-- 💡 Bills
-
-### Budget Management
-
-- Set a monthly budget
-- Update an existing budget
-- Track total monthly spending
-- Calculate remaining budget
-- Budget progress monitoring
-
-### Statistics
-
-- Monthly spending summary
-- Budget progress
-- Category spending breakdown
-- Category percentages
-- Seven-day spending overview
-- Over-budget indication
-- Pull-to-refresh support
-
-### User Profile
-
-- View account information
-- Update full name
-- Save profile information
-- Persistent profile data
-
----
-
-## Technology Stack
-
-### Frontend
-
-- React Native
-- Expo
-- Expo Router
-- TypeScript
-- NativeWind
-- Tailwind CSS
-
-### Backend
-
-- Supabase
-- Supabase Authentication
-- PostgreSQL
-- Row Level Security (RLS)
-
-### Development Tools
-
-- Visual Studio Code
-- Git
-- GitHub
-- Node.js
-- npm
-- Expo Go
-
----
-
-## Project Structure
-
-```text
-src/
-├── app/
-│   ├── (tabs)/
-│   │   ├── _layout.tsx
-│   │   ├── index.tsx
-│   │   ├── add-expense.tsx
-│   │   ├── statistics.tsx
-│   │   ├── budget.tsx
-│   │   └── settings.tsx
-│   │
-│   ├── _layout.tsx
-│   ├── login.tsx
-│   ├── signup.tsx
-│   ├── profile.tsx
-│   └── edit-expense.tsx
-│
-├── lib/
-│   └── supabase.ts
-│
-└── global.css
-```
-
----
-
-## Main Navigation
-
-PesoTrack uses five main tabs:
-
-| Tab        | Purpose                                            |
-| ---------- | -------------------------------------------------- |
-| Add        | Add a new expense                                  |
-| Statistics | View spending analytics                            |
-| Home       | View monthly financial summary and recent expenses |
-| Budget     | Set and update the monthly budget                  |
-| Settings   | Manage account and profile                         |
-
----
-
-## Database
-
-PesoTrack uses Supabase PostgreSQL for persistent application data.
-
-Main tables:
-
-### `profiles`
-
-Stores user profile information.
-
-### `categories`
-
-Stores expense categories associated with users.
-
-### `expenses`
-
-Stores user expense records including amount, category, description, and date.
-
-### `budgets`
-
-Stores monthly budget information for each user.
-
----
-
-## Security
-
-PesoTrack uses Supabase Authentication and PostgreSQL Row Level Security (RLS).
-
-Application data is associated with authenticated users so that one user cannot access another user's expenses, budgets, categories, or profile information through the application.
-
-Sensitive Supabase configuration is loaded through environment variables and the `.env` file is excluded from Git.
-
----
-
-## Environment Variables
-
-Create a `.env` file in the project root:
-
-```env
-EXPO_PUBLIC_SUPABASE_URL=your_supabase_project_url
-EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
-```
-
-Do not commit your `.env` file.
-
----
+## Technology
+JavaScript / JSX, React Native, Expo SDK 58, React Navigation (native stack and bottom tabs), React Context, React hooks, StyleSheet, AsyncStorage, Expo SecureStore, Expo Crypto and Noble Hashes. No Supabase configuration or external API is required.
 
 ## Installation
-
-### 1. Clone the repository
-
-```bash
-git clone <repository-url>
+```powershell
+git clone https://github.com/Gitter-25/personal-expense-budget-tracker.git
 cd personal-expense-budget-tracker
-```
-
-### 2. Install dependencies
-
-```bash
-npm install
-```
-
-### 3. Configure environment variables
-
-Create the `.env` file and provide your Supabase project URL and publishable key.
-
-### 4. Start the application
-
-```bash
-npx expo start
-```
-
-Open the application using Expo Go or another supported Expo development environment.
-
----
-
-## Development Checks
-
-Check TypeScript:
-
-```bash
-npx tsc --noEmit
-```
-
-Check the Expo project:
-
-```bash
+npm ci
 npx expo-doctor
+npx expo start --tunnel --clear --go
 ```
+Use a compatible Expo Go client. Tunnel startup requires internet; the loaded application's core features work offline.
 
-Check dependency compatibility:
-
-```bash
-npx expo install --check
-```
-
----
-
-## Application Flow
-
+## Project structure
 ```text
-Sign Up / Login
-       ↓
-      Home
-       ↓
- ┌─────┼──────────────┐
- ↓     ↓              ↓
-Add  Statistics     Budget
- ↓                    ↓
-Expense            Monthly Budget
- ↓
-Home / Edit / Delete
-
-Settings
-   ↓
-Profile
-   ↓
-Update Account Information
+App.js                 Root providers and stack navigation
+src/
+  components/          Six reusable UI components
+  context/             Authentication state and session actions
+  navigation/          Bottom tab navigation
+  screens/             Nine screen components and screen-local styles
+  storage/             AsyncStorage CRUD and session persistence
+  utils/               Currency, category and password helpers
+docs/                  Migration, testing and defense notes
 ```
 
----
+## Data flow
+Screen inputs update React state. Event handlers validate input and call storage functions. Storage helpers read and write JSON records in AsyncStorage. Screens reload records on focus or mount as appropriate. AuthContext shares the signed-in account; native sessions use SecureStore, with AsyncStorage fallback on web.
 
-## Core Workflow
+## Security and limitations
+Passwords are salted and hashed using PBKDF2-SHA256. New accounts use 10,000 iterations for classroom performance testing only; older accounts retain their stored work factor. This reduced work factor is not production-grade. AsyncStorage is not encrypted. Local account separation is not a security boundary against device tampering. No remote recovery, synchronization or import of old Supabase records is provided.
 
-1. Create an account or log in.
-2. Set a monthly budget.
-3. Add daily expenses.
-4. View expenses from the Home screen.
-5. Monitor spending through Statistics.
-6. Edit or delete expenses when necessary.
-7. Update profile information through Settings.
-8. Log out securely when finished.
+## Academic requirements
+- Lifecycles: useEffect and useFocusEffect.
+- Advanced navigation: native stack, bottom tabs and route parameters.
+- State management: useState, useMemo and AuthContext.
+- AsyncStorage: create, read, update, delete and persistence.
+- API fetching: not implemented; the project intentionally remains offline-first.
 
----
-
-## Project Status
-
-The core PesoTrack application is complete and includes:
-
-- Authentication
-- User-specific data
-- Expense CRUD operations
-- Monthly budget management
-- Spending statistics
-- Seven-day spending visualization
-- Profile management
-- Persistent Supabase storage
-- Responsive mobile interface
-
----
-
-## Purpose
-
-PesoTrack was created to provide a simple and organized way for users to monitor personal spending and manage a monthly budget.
-
-The project also demonstrates the integration of a React Native mobile frontend with a cloud backend, authentication system, relational database, and Row Level Security.
-
----
-
-## License
-
-This project is for educational purposes.
-
----
-
-**PesoTrack**
-
-_Better habits. Brighter future._
+## Testing and defense
+See [testing results](docs/PHASE_7_TESTING.md), [offline architecture](docs/OFFLINE_REFACTOR.md) and [defense guide](docs/DEFENSE_GUIDE.md).

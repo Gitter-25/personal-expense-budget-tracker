@@ -18,7 +18,6 @@ export async function registerUser({ name, email, password, confirmPassword }) {
   }
   if (password.length < 8) throw new Error("Use at least 8 characters.");
   if (password !== confirmPassword) throw new Error("Passwords do not match.");
-  if (__DEV__) console.log("[Signup] Storage validation passed");
   // Reject duplicate emails before expensive password hashing.
   const existingUsers = await readList(USERS_KEY);
   if (existingUsers.some((item) => item.email === email)) {
@@ -26,24 +25,20 @@ export async function registerUser({ name, email, password, confirmPassword }) {
   }
   const credentials = await createPassword(password);
   const user = { id: Crypto.randomUUID(), name, email, ...credentials };
-  if (__DEV__) console.log("[Signup] Saving account to AsyncStorage");
   // Check duplicate emails inside the queued update.
   await updateList(USERS_KEY, (users) => {
     if (users.some((item) => item.email === email)) throw new Error("Email already registered.");
     return [...users, user];
   });
-  if (__DEV__) console.log("[Signup] Account saved");
   return publicUser(user);
 }
 
 export async function loginUser(email, password) {
-  if (__DEV__) console.log("[Login] Reading local account");
   const users = await readList(USERS_KEY);
   const user = users.find((item) => item.email === normalizeEmail(email));
   if (!user || !(await verifyPassword(password, user))) {
     throw new Error("Invalid email or password.");
   }
-  if (__DEV__) console.log("[Login] Credentials verified");
   return publicUser(user);
 }
 

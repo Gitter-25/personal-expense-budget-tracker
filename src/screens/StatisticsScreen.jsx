@@ -10,6 +10,7 @@ import { getExpenses } from "../storage/expenseStorage";
 import { getMonthlyBudget } from "../storage/budgetStorage";
 import { getCategoryOptions, toScreenExpense } from "../utils/finance";
 
+// Formats a local date as YYYY-MM-DD.
 const formatLocalDate = (date) => {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -18,6 +19,7 @@ const formatLocalDate = (date) => {
   return `${year}-${month}-${day}`;
 };
 
+// Formats amounts for compact chart labels.
 const formatCompactCurrency = (value) => {
   if (value >= 1_000_000) {
     return `₱${(value / 1_000_000).toFixed(1)}M`;
@@ -32,19 +34,27 @@ const formatCompactCurrency = (value) => {
   })}`;
 };
 
+// Displays monthly totals, weekly spending and category breakdowns.
 export default function StatisticsScreen() {
   // Screen state and navigation.
   const navigation = useNavigation();
   const { user } = useAuth();
+  // State: stores expenses for this screen.
   const [expenses, setExpenses] = useState([]);
+  // State: stores last seven day expenses for this screen.
   const [lastSevenDayExpenses, setLastSevenDayExpenses] = useState(
     [],
   );
+  // State: stores categories for this screen.
   const [categories, setCategories] = useState([]);
+  // State: stores monthly budget for this screen.
   const [monthlyBudget, setMonthlyBudget] = useState(0);
+  // State: stores loading for this screen.
   const [loading, setLoading] = useState(true);
+  // State: stores refreshing for this screen.
   const [refreshing, setRefreshing] = useState(false);
 
+  // Loads local records for monthly and weekly statistics.
   const loadStatistics = useCallback(async (showLoading = true) => {
     try {
       if (showLoading) {
@@ -88,6 +98,7 @@ export default function StatisticsScreen() {
     }
   }, []);
 
+  // Reloads data when the user pulls down to refresh.
   const handleRefresh = useCallback(async () => {
     try {
       setRefreshing(true);
@@ -97,12 +108,14 @@ export default function StatisticsScreen() {
     }
   }, [loadStatistics]);
 
+  // Refreshes local data whenever this screen gains focus.
   useFocusEffect(
     useCallback(() => {
       loadStatistics();
     }, [loadStatistics]),
   );
 
+  // Calculates total monthly spending.
   const totalSpent = useMemo(() => {
     return expenses.reduce(
       (total, expense) => total + Number(expense.amount),
@@ -118,6 +131,7 @@ export default function StatisticsScreen() {
 
   const budgetBarPercentage = Math.min(actualBudgetPercentage, 100);
 
+  // Groups spending by category and calculates percentages.
   const categoryTotals = useMemo(() => {
     return categories
       .map((category) => {
@@ -137,6 +151,7 @@ export default function StatisticsScreen() {
       .sort((a, b) => b.total - a.total);
   }, [categories, expenses, totalSpent]);
 
+  // Builds seven daily totals for the chart.
   const lastSevenDays = useMemo(() => {
     return Array.from({ length: 7 }, (_, index) => {
       const date = new Date();
@@ -193,6 +208,7 @@ export default function StatisticsScreen() {
               Statistics
             </Text>
           </View>
+          {/* Settings shortcut button */}
           <TouchableOpacity
             style={styles.settingsButton}
             onPress={() => navigation.navigate("Settings")}
@@ -418,6 +434,7 @@ export default function StatisticsScreen() {
                   <Text style={styles.categoryBreakdown_categoryBreakdown5}>
                     Add expenses to see your category breakdown.
                   </Text>
+                  {/* Add expense button */}
                   <TouchableOpacity
                     style={styles.categoryBreakdown_categoryBreakdown6}
                     onPress={() => navigation.navigate("AddExpense")}

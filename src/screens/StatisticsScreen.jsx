@@ -357,8 +357,8 @@ export default function StatisticsScreen() {
                 {lastSevenDays.map((day) => {
                   const barHeight =
                     day.total > 0
-                      ? Math.max((day.total / maxDailySpending) * 120, 10)
-                      : 5;
+                      ? (day.total / maxDailySpending) * 120
+                      : 0;
 
                   return (
                     <View key={day.date} style={styles.weeklySpendingChart_last7Days5}>
@@ -438,9 +438,7 @@ export default function StatisticsScreen() {
                       <View style={styles.categoryBreakdown_categoryBreakdown10}>
                         <View style={styles.categoryBreakdown_categoryBreakdown11}>
                           <View style={styles.categoryBreakdown_categoryBreakdown12}>
-                            <Text style={styles.categoryBreakdown_categoryBreakdown13}>
-                              {category.icon ?? "📁"}
-                            </Text>
+                            <Ionicons name={category.icon || "folder-outline"} size={24} color="#B7791F" />
                           </View>
                           <View style={styles.categoryBreakdown_categoryBreakdown14}>
                             <Text

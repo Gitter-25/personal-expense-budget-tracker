@@ -60,13 +60,15 @@ export default function SignupScreen() {
         { text: "Go to Login", onPress: () => navigation.goBack() },
       ]);
     } catch (error) {
-      if (__DEV__) console.log("[Signup] Registration failed");
+
       const message =
         error instanceof Error
           ? error.message
           : "An unexpected error occurred.";
 
+      if (__DEV__) console.log("[Signup] Registration failed:", message);
       setFormError(message);
+      Alert.alert("Registration failed", message);
     } finally {
       setLoading(false);
     }

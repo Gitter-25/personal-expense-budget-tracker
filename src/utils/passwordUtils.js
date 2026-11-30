@@ -15,16 +15,6 @@ async function derive(password, salt, iterations) {
 export async function createPassword(password) {
   if (__DEV__) console.log("[Signup] Generating salt");
   const salt = bytesToHex(await Crypto.getRandomBytesAsync(16));
-  // Temporary development benchmark using dummy credentials only.
-  if (__DEV__) {
-    const testSalt = "00000000000000000000000000000000";
-    for (const count of [1000, 10000]) {
-      console.log("[Benchmark] Starting", count, "iterations");
-      const start = Date.now();
-      await derive("benchmark-only", testSalt, count);
-      console.log("[Benchmark]", count, "iterations:", Date.now() - start, "ms");
-    }
-  }
   if (__DEV__) console.log("[Signup] Hashing password");
   const started = Date.now();
   const passwordHash = await derive(password, salt, ITERATIONS);

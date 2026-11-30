@@ -35,12 +35,14 @@ export default function LoginScreen() {
 
       // Verify local credentials and persist the session.
       await signIn(trimmedEmail, password);
+      if (__DEV__) console.log("[Login] Sign-in complete");
     } catch (error) {
       const message =
         error instanceof Error
           ? error.message
           : "An unexpected error occurred.";
 
+      if (__DEV__) console.log("[Login] Failed:", message);
       Alert.alert("Login failed", message);
     } finally {
       setLoading(false);

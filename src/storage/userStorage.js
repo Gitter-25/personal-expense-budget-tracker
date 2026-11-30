@@ -37,11 +37,13 @@ export async function registerUser({ name, email, password, confirmPassword }) {
 }
 
 export async function loginUser(email, password) {
+  if (__DEV__) console.log("[Login] Reading local account");
   const users = await readList(USERS_KEY);
   const user = users.find((item) => item.email === normalizeEmail(email));
   if (!user || !(await verifyPassword(password, user))) {
     throw new Error("Invalid email or password.");
   }
+  if (__DEV__) console.log("[Login] Credentials verified");
   return publicUser(user);
 }
 

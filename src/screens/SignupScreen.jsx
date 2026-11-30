@@ -51,13 +51,16 @@ export default function SignupScreen() {
 
     try {
       setLoading(true);
+      if (__DEV__) console.log("[Signup] Form validation passed");
 
       // Register locally; no email confirmation or internet is required.
       await registerUser({ name, email: trimmedEmail, password, confirmPassword });
+      if (__DEV__) console.log("[Signup] Registration complete");
       Alert.alert("Account created", "You can now log in.", [
         { text: "Go to Login", onPress: () => navigation.goBack() },
       ]);
     } catch (error) {
+      if (__DEV__) console.log("[Signup] Registration failed");
       const message =
         error instanceof Error
           ? error.message

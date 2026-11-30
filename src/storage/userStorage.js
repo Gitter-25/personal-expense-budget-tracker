@@ -18,13 +18,16 @@ export async function registerUser({ name, email, password, confirmPassword }) {
   }
   if (password.length < 8) throw new Error("Use at least 8 characters.");
   if (password !== confirmPassword) throw new Error("Passwords do not match.");
+  if (__DEV__) console.log("[Signup] Storage validation passed");
   const credentials = await createPassword(password);
   const user = { id: Crypto.randomUUID(), name, email, ...credentials };
+  if (__DEV__) console.log("[Signup] Saving account to AsyncStorage");
   // Check duplicate emails inside the queued update.
   await updateList(USERS_KEY, (users) => {
     if (users.some((item) => item.email === email)) throw new Error("Email already registered.");
     return [...users, user];
   });
+  if (__DEV__) console.log("[Signup] Account saved");
   return publicUser(user);
 }
 

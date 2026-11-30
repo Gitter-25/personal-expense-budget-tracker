@@ -13,8 +13,13 @@ async function derive(password, salt, iterations) {
 }
 
 export async function createPassword(password) {
+  if (__DEV__) console.log("[Signup] Generating salt");
   const salt = bytesToHex(await Crypto.getRandomBytesAsync(16));
-  return { salt, iterations: ITERATIONS, passwordHash: await derive(password, salt, ITERATIONS) };
+  if (__DEV__) console.log("[Signup] Hashing password");
+  const started = Date.now();
+  const passwordHash = await derive(password, salt, ITERATIONS);
+  if (__DEV__) console.log("[Signup] Hash complete in", Date.now() - started, "ms");
+  return { salt, iterations: ITERATIONS, passwordHash };
 }
 
 export async function verifyPassword(password, stored) {

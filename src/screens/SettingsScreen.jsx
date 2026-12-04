@@ -84,64 +84,64 @@ export default function SettingsScreen() {
     >
       <Background screen="Settings" />
       <ScrollView
-        style={styles.header3}
+        style={styles.flexContainer}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
         {/* Header */}
         <View style={styles.header}>
-          <View style={styles.header2}>
+          <View style={styles.headerIcon}>
             <Ionicons name="settings" size={26} color="#FFFFFF" />
           </View>
-          <View style={styles.header3}>
-            <Text style={styles.header4}>
+          <View style={styles.flexContainer}>
+            <Text style={styles.headerTitle}>
               Settings
             </Text>
-            <Text style={styles.header5}>
+            <Text style={styles.headerSubtitle}>
               Manage your account and preferences
             </Text>
           </View>
         </View>
 
         {/* Account */}
-        <View style={styles.account}>
-          <View style={styles.account2}>
-            <View style={styles.account3}>
+        <View style={styles.accountCard}>
+          <View style={styles.accountRow}>
+            <View style={styles.accountIcon}>
               <Ionicons name="person" size={28} color="#1677F2" />
             </View>
-            <View style={styles.header3}>
-              <Text style={styles.account4}>
+            <View style={styles.flexContainer}>
+              <Text style={styles.accountTitle}>
                 Account
               </Text>
 
               {loadingUser ? (
-                <View style={styles.account5}>
+                <View style={styles.loadingRow}>
                   <ActivityIndicator size="small" color="#1677F2" />
-                  <Text style={styles.account6}>
+                  <Text style={styles.loadingText}>
                     Loading account...
                   </Text>
                 </View>
               ) : userLoadFailed ? (
-                <View style={styles.account7}>
-                  <Text style={styles.account8}>
+                <View style={styles.errorRow}>
+                  <Text style={styles.errorText}>
                     Unable to load account.
                   </Text>
                   {/* Retry loading account button */}
                   <TouchableOpacity
-                    style={styles.account9}
+                    style={styles.retryButton}
                     onPress={loadUser}
                     activeOpacity={0.8}
                     accessibilityRole="button"
                     accessibilityLabel="Retry loading account"
                   >
                     <Ionicons name="refresh" size={16} color="#1677F2" />
-                    <Text style={styles.account10}>
+                    <Text style={styles.retryText}>
                       Retry
                     </Text>
                   </TouchableOpacity>
                 </View>
               ) : (
-                <Text numberOfLines={1} style={styles.account11}>
+                <Text numberOfLines={1} style={styles.accountEmail}>
                   {email || "No email available"}
                 </Text>
               )}
@@ -151,7 +151,7 @@ export default function SettingsScreen() {
           {/* Profile */}
           {/* Open profile button */}
           <TouchableOpacity
-            style={styles.profile}
+            style={styles.profileButton}
             onPress={() => navigation.navigate("Profile")}
             disabled={loadingUser || loggingOut}
             activeOpacity={0.8}
@@ -162,12 +162,12 @@ export default function SettingsScreen() {
               disabled: loadingUser || loggingOut,
             }}
           >
-            <View style={styles.profile2}>
+            <View style={styles.profileIcon}>
               <Ionicons name="person-outline" size={21} color="#1677F2" />
             </View>
-            <View style={styles.header3}>
-              <Text style={styles.profile3}>My Profile</Text>
-              <Text style={styles.profile4}>
+            <View style={styles.flexContainer}>
+              <Text style={styles.profileTitle}>My Profile</Text>
+              <Text style={styles.profileSubtitle}>
                 View and update your profile details
               </Text>
             </View>
@@ -176,16 +176,16 @@ export default function SettingsScreen() {
         </View>
 
         {/* App information */}
-        <View style={styles.appInformation}>
-          <View style={styles.account2}>
-            <View style={styles.appInformation2}>
+        <View style={styles.appCard}>
+          <View style={styles.accountRow}>
+            <View style={styles.appIcon}>
               <Ionicons name="wallet" size={23} color="#1677F2" />
             </View>
-            <View style={styles.header3}>
-              <Text style={styles.appInformation3}>
+            <View style={styles.flexContainer}>
+              <Text style={styles.appTitle}>
                 PesoTrack
               </Text>
-              <Text style={styles.appInformation4}>
+              <Text style={styles.appSubtitle}>
                 Plan today. Build tomorrow.
               </Text>
             </View>
@@ -195,7 +195,7 @@ export default function SettingsScreen() {
         {/* Logout */}
         {/* Logout button */}
         <TouchableOpacity
-          style={[styles.logout, loggingOut ? styles.logoutState : styles.logoutState2]}
+          style={[styles.logoutButton, loggingOut ? styles.disabledButton : styles.enabledButton]}
           onPress={handleLogout}
           disabled={loggingOut}
           activeOpacity={0.85}
@@ -208,14 +208,14 @@ export default function SettingsScreen() {
           {loggingOut ? (
             <>
               <ActivityIndicator size="small" color="#D92D5E" />
-              <Text style={styles.logout2}>
+              <Text style={styles.loggingOutText}>
                 Logging out...
               </Text>
             </>
           ) : (
             <>
               <Ionicons name="log-out-outline" size={21} color="#D92D5E" />
-              <Text style={styles.logout3}>
+              <Text style={styles.logoutText}>
                 Log Out
               </Text>
             </>
@@ -224,8 +224,8 @@ export default function SettingsScreen() {
 
         {/* Footer */}
         <View style={styles.footer}>
-          <Text style={styles.footer2}>PesoTrack</Text>
-          <Text style={styles.footer3}>
+          <Text style={styles.footerTitle}>PesoTrack</Text>
+          <Text style={styles.footerText}>
             Better habits. Brighter future.
           </Text>
         </View>
@@ -235,234 +235,61 @@ export default function SettingsScreen() {
 }
 
 // Styles for this UI.
+// Screen styles: compact groups with descriptive names.
 const styles = StyleSheet.create({
-  header: {
-    marginBottom: 28,
-    flexDirection: "row",
-    alignItems: "center"
+  layout: { flex: 1, backgroundColor: "#F4F9FF" },
+  flexContainer: { flex: 1 },
+  scrollContent: { paddingHorizontal: 20, paddingTop: 20, paddingBottom: 40 },
+  header: { marginBottom: 28, flexDirection: "row", alignItems: "center" },
+  headerIcon: {
+    marginRight: 12, height: 48, width: 48, alignItems: "center", justifyContent: "center",
+    borderRadius: 16, backgroundColor: "#1677F2"
   },
-
-  header2: {
-    marginRight: 12,
-    height: 48,
-    width: 48,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 16,
-    backgroundColor: "#1677F2"
+  headerTitle: { fontSize: 26, fontWeight: "800", color: "#071B46" },
+  headerSubtitle: { marginTop: 2, fontSize: 14, lineHeight: 20, color: "#66758D" },
+  accountCard: { borderRadius: 26, borderWidth: 1, borderColor: "#E3EDF8", backgroundColor: "#FFFFFF", padding: 20 },
+  accountRow: { flexDirection: "row", alignItems: "center" },
+  accountIcon: {
+    marginRight: 16, height: 56, width: 56, alignItems: "center", justifyContent: "center",
+    borderRadius: 9999, backgroundColor: "#EAF3FF"
   },
-
-  header3: {
-    flex: 1
+  accountTitle: { fontSize: 20, fontWeight: "800", color: "#071B46" },
+  loadingRow: { marginTop: 8, flexDirection: "row", alignItems: "center" },
+  loadingText: { marginLeft: 8, fontSize: 14, lineHeight: 20, color: "#718096" },
+  errorRow: { marginTop: 8 },
+  errorText: { fontSize: 14, lineHeight: 20, color: "#D92D5E" },
+  retryButton: { marginTop: 8, alignSelf: "flex-start", flexDirection: "row", alignItems: "center" },
+  retryText: { marginLeft: 4, fontSize: 14, lineHeight: 20, fontWeight: "700", color: "#1677F2" },
+  accountEmail: { marginTop: 4, fontSize: 14, lineHeight: 20, color: "#66758D" },
+  profileButton: {
+    marginTop: 24, flexDirection: "row", alignItems: "center", borderRadius: 16,
+    backgroundColor: "#F7FAFF", paddingHorizontal: 16, paddingVertical: 16
   },
-
-  header4: {
-    fontSize: 26,
-    fontWeight: "800",
-    color: "#071B46"
+  profileIcon: {
+    marginRight: 12, height: 40, width: 40, alignItems: "center", justifyContent: "center",
+    borderRadius: 9999, backgroundColor: "#E8F2FF"
   },
-
-  header5: {
-    marginTop: 2,
-    fontSize: 14,
-    lineHeight: 20,
-    color: "#66758D"
+  profileTitle: { fontWeight: "700", color: "#071B46" },
+  profileSubtitle: { marginTop: 2, fontSize: 12, lineHeight: 16, color: "#7A879A" },
+  appCard: {
+    marginTop: 20, borderRadius: 26, borderWidth: 1, borderColor: "#E3EDF8",
+    backgroundColor: "#FFFFFF", padding: 20
   },
-
-  account: {
-    borderRadius: 26,
-    borderWidth: 1,
-    borderColor: "#E3EDF8",
-    backgroundColor: "#FFFFFF",
-    padding: 20
+  appIcon: {
+    marginRight: 12, height: 44, width: 44, alignItems: "center", justifyContent: "center",
+    borderRadius: 9999, backgroundColor: "#EAF3FF"
   },
-
-  account2: {
-    flexDirection: "row",
-    alignItems: "center"
+  appTitle: { fontSize: 18, fontWeight: "800", color: "#071B46" },
+  appSubtitle: { marginTop: 4, fontSize: 14, lineHeight: 20, color: "#718096" },
+  logoutButton: {
+    marginTop: 24, minHeight: 56, flexDirection: "row", alignItems: "center",
+    justifyContent: "center", borderRadius: 16
   },
-
-  account3: {
-    marginRight: 16,
-    height: 56,
-    width: 56,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 9999,
-    backgroundColor: "#EAF3FF"
-  },
-
-  account4: {
-    fontSize: 20,
-    fontWeight: "800",
-    color: "#071B46"
-  },
-
-  account5: {
-    marginTop: 8,
-    flexDirection: "row",
-    alignItems: "center"
-  },
-
-  account6: {
-    marginLeft: 8,
-    fontSize: 14,
-    lineHeight: 20,
-    color: "#718096"
-  },
-
-  account7: {
-    marginTop: 8
-  },
-
-  account8: {
-    fontSize: 14,
-    lineHeight: 20,
-    color: "#D92D5E"
-  },
-
-  account9: {
-    marginTop: 8,
-    alignSelf: "flex-start",
-    flexDirection: "row",
-    alignItems: "center"
-  },
-
-  account10: {
-    marginLeft: 4,
-    fontSize: 14,
-    lineHeight: 20,
-    fontWeight: "700",
-    color: "#1677F2"
-  },
-
-  account11: {
-    marginTop: 4,
-    fontSize: 14,
-    lineHeight: 20,
-    color: "#66758D"
-  },
-
-  profile: {
-    marginTop: 24,
-    flexDirection: "row",
-    alignItems: "center",
-    borderRadius: 16,
-    backgroundColor: "#F7FAFF",
-    paddingHorizontal: 16,
-    paddingVertical: 16
-  },
-
-  profile2: {
-    marginRight: 12,
-    height: 40,
-    width: 40,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 9999,
-    backgroundColor: "#E8F2FF"
-  },
-
-  profile3: {
-    fontWeight: "700",
-    color: "#071B46"
-  },
-
-  profile4: {
-    marginTop: 2,
-    fontSize: 12,
-    lineHeight: 16,
-    color: "#7A879A"
-  },
-
-  appInformation: {
-    marginTop: 20,
-    borderRadius: 26,
-    borderWidth: 1,
-    borderColor: "#E3EDF8",
-    backgroundColor: "#FFFFFF",
-    padding: 20
-  },
-
-  appInformation2: {
-    marginRight: 12,
-    height: 44,
-    width: 44,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 9999,
-    backgroundColor: "#EAF3FF"
-  },
-
-  appInformation3: {
-    fontSize: 18,
-    fontWeight: "800",
-    color: "#071B46"
-  },
-
-  appInformation4: {
-    marginTop: 4,
-    fontSize: 14,
-    lineHeight: 20,
-    color: "#718096"
-  },
-
-  logoutState: {
-    backgroundColor: "#F5B5C5"
-  },
-
-  logoutState2: {
-    backgroundColor: "#FDE8EE"
-  },
-
-  logout: {
-    marginTop: 24,
-    minHeight: 56,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 16
-  },
-
-  logout2: {
-    marginLeft: 12,
-    fontWeight: "800",
-    color: "#D92D5E"
-  },
-
-  logout3: {
-    marginLeft: 8,
-    fontWeight: "800",
-    color: "#D92D5E"
-  },
-
-  footer: {
-    marginTop: 28,
-    alignItems: "center"
-  },
-
-  footer2: {
-    fontSize: 12,
-    lineHeight: 16,
-    fontWeight: "500",
-    color: "#9AA8B9"
-  },
-
-  footer3: {
-    marginTop: 4,
-    fontSize: 11,
-    color: "#AAB5C3"
-  },
-
-  layout: {
-    flex: 1,
-    backgroundColor: "#F4F9FF"
-  },
-
-  scrollContent: {
-    paddingHorizontal: 20,
-    paddingTop: 20,
-    paddingBottom: 40
-  },
-
+  disabledButton: { backgroundColor: "#F5B5C5" },
+  enabledButton: { backgroundColor: "#FDE8EE" },
+  loggingOutText: { marginLeft: 12, fontWeight: "800", color: "#D92D5E" },
+  logoutText: { marginLeft: 8, fontWeight: "800", color: "#D92D5E" },
+  footer: { marginTop: 28, alignItems: "center" },
+  footerTitle: { fontSize: 12, lineHeight: 16, fontWeight: "500", color: "#9AA8B9" },
+  footerText: { marginTop: 4, fontSize: 11, color: "#AAB5C3" },
 });

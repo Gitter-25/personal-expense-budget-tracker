@@ -209,113 +209,34 @@ export default function AddExpenseScreen() {
 }
 
 // Styles for this screen.
+// Screen styles: compact groups with descriptive names.
 const styles = StyleSheet.create({
-  header: {
-    marginBottom: 24,
-    flexDirection: "row",
-    alignItems: "center"
-  },
-
+  layout: { flex: 1, backgroundColor: "#F4F9FF" },
+  flexContainer: { flex: 1 },
+  scrollContent: { paddingHorizontal: 20, paddingTop: 20, paddingBottom: 40 },
+  header: { marginBottom: 24, flexDirection: "row", alignItems: "center" },
   headerIcon: {
-    marginRight: 12,
-    height: 48,
-    width: 48,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 16,
-    backgroundColor: "#1677F2"
+    marginRight: 12, height: 48, width: 48, alignItems: "center", justifyContent: "center",
+    borderRadius: 16, backgroundColor: "#1677F2"
   },
-
-  headerTitle: {
-    fontSize: 25,
-    fontWeight: "800",
-    color: "#071B46"
-  },
-
-  headerSubtitle: {
-    marginTop: 2,
-    fontSize: 14,
-    lineHeight: 20,
-    color: "#66758D"
-  },
-
-  disabledButton: {
-    backgroundColor: "#7CB3F8"
-  },
-
-  enabledButton: {
-    backgroundColor: "#1677F2"
-  },
-
+  headerTitle: { fontSize: 25, fontWeight: "800", color: "#071B46" },
+  headerSubtitle: { marginTop: 2, fontSize: 14, lineHeight: 20, color: "#66758D" },
   saveButton: {
-    marginTop: 28,
-    minHeight: 56,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 16
+    marginTop: 28, minHeight: 56, flexDirection: "row", alignItems: "center",
+    justifyContent: "center", borderRadius: 16
   },
-
-  savingText: {
-    marginLeft: 12,
-    fontSize: 16,
-    lineHeight: 24,
-    fontWeight: "800",
-    color: "#FFFFFF"
-  },
-
-  saveButtonText: {
-    marginHorizontal: 12,
-    fontSize: 16,
-    lineHeight: 24,
-    fontWeight: "800",
-    color: "#FFFFFF"
-  },
-
+  disabledButton: { backgroundColor: "#7CB3F8" },
+  enabledButton: { backgroundColor: "#1677F2" },
+  savingText: { marginLeft: 12, fontSize: 16, lineHeight: 24, fontWeight: "800", color: "#FFFFFF" },
+  saveButtonText: { marginHorizontal: 12, fontSize: 16, lineHeight: 24, fontWeight: "800", color: "#FFFFFF" },
   tip: {
-    marginTop: 20,
-    flexDirection: "row",
-    alignItems: "flex-start",
-    borderRadius: 22,
-    backgroundColor: "#EAF4FF",
-    padding: 16
+    marginTop: 20, flexDirection: "row", alignItems: "flex-start", borderRadius: 22,
+    backgroundColor: "#EAF4FF", padding: 16
   },
-
   tipIcon: {
-    marginRight: 12,
-    height: 36,
-    width: 36,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 9999,
-    backgroundColor: "#FFFFFF"
+    marginRight: 12, height: 36, width: 36, alignItems: "center", justifyContent: "center",
+    borderRadius: 9999, backgroundColor: "#FFFFFF"
   },
-
-  flexContainer: {
-    flex: 1
-  },
-
-  tipTitle: {
-    fontWeight: "700",
-    color: "#17335F"
-  },
-
-  tipText: {
-    marginTop: 4,
-    fontSize: 14,
-    lineHeight: 20,
-    color: "#66758D"
-  },
-
-  layout: {
-    flex: 1,
-    backgroundColor: "#F4F9FF"
-  },
-
-  scrollContent: {
-    paddingHorizontal: 20,
-    paddingTop: 20,
-    paddingBottom: 40
-  },
-
+  tipTitle: { fontWeight: "700", color: "#17335F" },
+  tipText: { marginTop: 4, fontSize: 14, lineHeight: 20, color: "#66758D" },
 });

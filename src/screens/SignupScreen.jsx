@@ -87,11 +87,11 @@ export default function SignupScreen() {
     >
       <Background screen="Signup" />
       <KeyboardAvoidingView
-        style={styles.pesotrackBranding4}
+        style={styles.flexContainer}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         <ScrollView
-          style={styles.pesotrackBranding4}
+          style={styles.flexContainer}
           contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="always"
           keyboardDismissMode="on-drag"
@@ -99,21 +99,21 @@ export default function SignupScreen() {
           bounces={true}
         >
           {/* PesoTrack branding */}
-          <View style={styles.pesotrackBranding}>
-            <View style={styles.pesotrackBranding2}>
-              <View style={styles.pesotrackBranding3}>
+          <View style={styles.brandRow}>
+            <View style={styles.brandIconWrapper}>
+              <View style={styles.brandIcon}>
                 <Ionicons name="wallet" size={36} color="#FFFFFF" />
               </View>
-              <View style={styles.pesotrackBranding4}>
-                <View style={styles.pesotrackBranding5}>
-                  <Text style={styles.pesotrackBranding6}>
+              <View style={styles.flexContainer}>
+                <View style={styles.brandTitleRow}>
+                  <Text style={styles.pesoText}>
                     Peso
                   </Text>
-                  <Text style={styles.pesotrackBranding7}>
+                  <Text style={styles.trackText}>
                     Track
                   </Text>
                 </View>
-                <Text style={styles.pesotrackBranding8}>
+                <Text style={styles.brandSubtitle}>
                   Start building better money habits.
                 </Text>
               </View>
@@ -122,11 +122,11 @@ export default function SignupScreen() {
 
           {/* Signup card */}
           <View style={styles.signupCard}>
-            <View style={styles.signupCard2}>
-              <Text style={styles.signupCard3}>
+            <View style={styles.cardHeader}>
+              <Text style={styles.cardTitle}>
                 Create account
               </Text>
-              <Text style={styles.signupCard4}>
+              <Text style={styles.cardSubtitle}>
                 Create your PesoTrack account and start managing your budget.
               </Text>
             </View>
@@ -139,14 +139,14 @@ export default function SignupScreen() {
             <InputField label="Password" icon="lock-closed-outline" visible={showPassword} onToggle={() => setShowPassword(v => !v)} bottom={20} placeholder="Create a password" autoCapitalize="none" autoCorrect={false} autoComplete="new-password" textContentType="newPassword" value={password} onChangeText={setPassword} editable={!loading} returnKeyType="next"  />
             {/* Confirm Password input field */}
             <InputField label="Confirm Password" icon="shield-checkmark-outline" visible={showConfirmPassword} onToggle={() => setShowConfirmPassword(v => !v)} bottom={12} placeholder="Confirm your password" autoCapitalize="none" autoCorrect={false} autoComplete="new-password" textContentType="newPassword" value={confirmPassword} onChangeText={setConfirmPassword} editable={!loading} returnKeyType="done" />
-            <Text style={styles.confirmPassword2}>Password must contain at least 8 characters.</Text>
+            <Text style={styles.passwordHint}>Password must contain at least 8 characters.</Text>
             {formError !== "" && <Text style={styles.formError}>{formError}</Text>}
             {/* Create Account button */}
             <Button title="Create Account" busyTitle="Creating account..." loading={loading} onPress={handleSignup} />
 
             {/* Login link */}
-            <View style={styles.loginLink}>
-              <Text style={styles.loginLink2}>
+            <View style={styles.loginRow}>
+              <Text style={styles.loginPrompt}>
                 Already have an account?{" "}
               </Text>
               {/* Back button */}
@@ -156,7 +156,7 @@ export default function SignupScreen() {
                 accessibilityRole="button"
                 accessibilityLabel="Go to login"
               >
-                <Text style={styles.loginLink3}>
+                <Text style={styles.loginLink}>
                   Login
                 </Text>
               </TouchableOpacity>
@@ -165,7 +165,7 @@ export default function SignupScreen() {
 
           {/* Footer */}
           <View style={styles.footer}>
-            <Text style={styles.footer2}>
+            <Text style={styles.footerText}>
               Better habits. Brighter future.
             </Text>
           </View>
@@ -176,140 +176,36 @@ export default function SignupScreen() {
 }
 
 // Styles for this UI.
+// Screen styles: compact groups with descriptive names.
 const styles = StyleSheet.create({
-  pesotrackBranding: {
-    marginBottom: 20
+  layout: { flex: 1, backgroundColor: "#F4F9FF" },
+  flexContainer: { flex: 1 },
+  scrollContent: { flexGrow: 1, paddingHorizontal: 24, paddingTop: 32, paddingBottom: 64 },
+  brandRow: { marginBottom: 20 },
+  brandIconWrapper: { flexDirection: "row", alignItems: "center" },
+  brandIcon: {
+    marginRight: 16, height: 68, width: 68, alignItems: "center", justifyContent: "center",
+    borderRadius: 22, backgroundColor: "#1677F2"
   },
-
-  pesotrackBranding2: {
-    flexDirection: "row",
-    alignItems: "center"
-  },
-
-  pesotrackBranding3: {
-    marginRight: 16,
-    height: 68,
-    width: 68,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 22,
-    backgroundColor: "#1677F2"
-  },
-
-  pesotrackBranding4: {
-    flex: 1
-  },
-
-  pesotrackBranding5: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "baseline"
-  },
-
-  pesotrackBranding6: {
-    fontSize: 36,
-    fontWeight: "800",
-    letterSpacing: -0.85,
-    color: "#071B46"
-  },
-
-  pesotrackBranding7: {
-    fontSize: 36,
-    fontWeight: "800",
-    letterSpacing: -0.85,
-    color: "#1677F2"
-  },
-
-  pesotrackBranding8: {
-    marginTop: 4,
-    fontSize: 15,
-    color: "#65758B"
-  },
-
+  brandTitleRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "baseline" },
+  pesoText: { fontSize: 36, fontWeight: "800", letterSpacing: -0.85, color: "#071B46" },
+  trackText: { fontSize: 36, fontWeight: "800", letterSpacing: -0.85, color: "#1677F2" },
+  brandSubtitle: { marginTop: 4, fontSize: 15, color: "#65758B" },
   signupCard: {
-    borderRadius: 28,
-    borderWidth: 1,
-    borderColor: "#E0EBF6",
-    backgroundColor: "#FFFFFF",
-    paddingHorizontal: 24,
-    paddingVertical: 24
+    borderRadius: 28, borderWidth: 1, borderColor: "#E0EBF6", backgroundColor: "#FFFFFF",
+    paddingHorizontal: 24, paddingVertical: 24
   },
-
-  signupCard2: {
-    marginBottom: 28
-  },
-
-  signupCard3: {
-    fontSize: 31,
-    fontWeight: "800",
-    color: "#071B46"
-  },
-
-  signupCard4: {
-    marginTop: 8,
-    fontSize: 15,
-    lineHeight: 24,
-    color: "#718096"
-  },
-
-  confirmPassword2: {
-    marginBottom: 28,
-    fontSize: 12,
-    lineHeight: 20,
-    color: "#8794A8"
-  },
-
-  loginLink: {
-    marginTop: 28,
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "center",
+  cardHeader: { marginBottom: 28 },
+  cardTitle: { fontSize: 31, fontWeight: "800", color: "#071B46" },
+  cardSubtitle: { marginTop: 8, fontSize: 15, lineHeight: 24, color: "#718096" },
+  passwordHint: { marginBottom: 28, fontSize: 12, lineHeight: 20, color: "#8794A8" },
+  formError: { color: "#B91C1C", marginBottom: 12, fontSize: 14 },
+  loginRow: {
+    marginTop: 28, flexDirection: "row", flexWrap: "wrap", alignItems: "center",
     justifyContent: "center"
   },
-
-  loginLink2: {
-    fontSize: 14,
-    lineHeight: 20,
-    color: "#7A879A"
-  },
-
-  loginLink3: {
-    fontSize: 14,
-    lineHeight: 20,
-    fontWeight: "800",
-    color: "#1677F2"
-  },
-
-  footer: {
-    marginTop: 20,
-    alignItems: "center",
-    paddingBottom: 24
-  },
-
-  footer2: {
-    fontSize: 14,
-    lineHeight: 20,
-    fontWeight: "500",
-    fontStyle: "italic",
-    color: "#79A9DB"
-  },
-
-  layout: {
-    flex: 1,
-    backgroundColor: "#F4F9FF"
-  },
-
-  formError: {
-    color: "#B91C1C",
-    marginBottom: 12,
-    fontSize: 14
-  },
-
-  scrollContent: {
-    flexGrow: 1,
-    paddingHorizontal: 24,
-    paddingTop: 32,
-    paddingBottom: 64
-  },
-
+  loginPrompt: { fontSize: 14, lineHeight: 20, color: "#7A879A" },
+  loginLink: { fontSize: 14, lineHeight: 20, fontWeight: "800", color: "#1677F2" },
+  footer: { marginTop: 20, alignItems: "center", paddingBottom: 24 },
+  footerText: { fontSize: 14, lineHeight: 20, fontWeight: "500", fontStyle: "italic", color: "#79A9DB" },
 });

@@ -187,9 +187,9 @@ export default function EditExpenseScreen() {
         style={styles.layout}
         edges={["top", "left", "right", "bottom"]}
       >
-        <View style={styles.screen}>
+        <View style={styles.loadingContainer}>
           <ActivityIndicator size="small" color="#1677F2" />
-          <Text style={styles.screen2}>
+          <Text style={styles.loadingText}>
             Loading expense...
           </Text>
         </View>
@@ -204,11 +204,11 @@ export default function EditExpenseScreen() {
     >
       <Background screen="EditExpense" />
       <KeyboardAvoidingView
-        style={styles.header3}
+        style={styles.flexContainer}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         <ScrollView
-          style={styles.header3}
+          style={styles.flexContainer}
           contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
@@ -217,7 +217,7 @@ export default function EditExpenseScreen() {
           <View style={styles.header}>
             {/* Back button */}
             <TouchableOpacity
-              style={styles.header2}
+              style={styles.backButton}
               onPress={() => navigation.goBack()}
               disabled={saving}
               activeOpacity={0.8}
@@ -226,11 +226,11 @@ export default function EditExpenseScreen() {
             >
               <Ionicons name="arrow-back" size={24} color="#1677F2" />
             </TouchableOpacity>
-            <View style={styles.header3}>
-              <Text style={styles.header4}>
+            <View style={styles.flexContainer}>
+              <Text style={styles.headerTitle}>
                 Edit Expense
               </Text>
-              <Text style={styles.header5}>
+              <Text style={styles.headerSubtitle}>
                 Update your expense details
               </Text>
             </View>
@@ -247,11 +247,11 @@ export default function EditExpenseScreen() {
           <TouchableOpacity
             disabled={saving || !hasChanges}
             onPress={handleSave}
-            style={[styles.save, saving
-                ? styles.saveState
+            style={[styles.saveButton, saving
+                ? styles.savingButton
                 : hasChanges
-                  ? styles.saveState2
-                  : styles.saveState3]}
+                  ? styles.enabledButton
+                  : styles.disabledButton]}
             activeOpacity={0.85}
             accessibilityRole="button"
             accessibilityLabel="Save expense changes"
@@ -262,7 +262,7 @@ export default function EditExpenseScreen() {
             {saving ? (
               <>
                 <ActivityIndicator size="small" color="#FFFFFF" />
-                <Text style={styles.save2}>
+                <Text style={styles.savingText}>
                   Saving...
                 </Text>
               </>
@@ -275,7 +275,7 @@ export default function EditExpenseScreen() {
                   size={21}
                   color="#FFFFFF"
                 />
-                <Text style={styles.save3}>
+                <Text style={styles.saveButtonText}>
                   {hasChanges ? "Save Changes" : "No Changes"}
                 </Text>
 
@@ -292,101 +292,27 @@ export default function EditExpenseScreen() {
 }
 
 // Styles for this screen.
+// Screen styles: compact groups with descriptive names.
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center"
+  layout: { flex: 1, backgroundColor: "#F4F9FF" },
+  loadingContainer: { flex: 1, alignItems: "center", justifyContent: "center" },
+  loadingText: { marginTop: 12, fontSize: 14, lineHeight: 20, color: "#718096" },
+  flexContainer: { flex: 1 },
+  scrollContent: { paddingHorizontal: 20, paddingTop: 20, paddingBottom: 32 },
+  header: { marginBottom: 24, flexDirection: "row", alignItems: "center" },
+  backButton: {
+    marginRight: 12, height: 48, width: 48, alignItems: "center", justifyContent: "center",
+    borderRadius: 16, borderWidth: 1, borderColor: "#E3EDF8", backgroundColor: "#FFFFFF"
   },
-
-  screen2: {
-    marginTop: 12,
-    fontSize: 14,
-    lineHeight: 20,
-    color: "#718096"
+  headerTitle: { fontSize: 25, fontWeight: "800", color: "#071B46" },
+  headerSubtitle: { marginTop: 2, fontSize: 14, lineHeight: 20, color: "#66758D" },
+  saveButton: {
+    marginTop: 20, minHeight: 56, flexDirection: "row", alignItems: "center",
+    justifyContent: "center", borderRadius: 16
   },
-
-  header: {
-    marginBottom: 24,
-    flexDirection: "row",
-    alignItems: "center"
-  },
-
-  header2: {
-    marginRight: 12,
-    height: 48,
-    width: 48,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: "#E3EDF8",
-    backgroundColor: "#FFFFFF"
-  },
-
-  header3: {
-    flex: 1
-  },
-
-  header4: {
-    fontSize: 25,
-    fontWeight: "800",
-    color: "#071B46"
-  },
-
-  header5: {
-    marginTop: 2,
-    fontSize: 14,
-    lineHeight: 20,
-    color: "#66758D"
-  },
-
-  saveState: {
-    backgroundColor: "#7CB3F8"
-  },
-
-  saveState2: {
-    backgroundColor: "#1677F2"
-  },
-
-  saveState3: {
-    backgroundColor: "#B7D3F7"
-  },
-
-  save: {
-    marginTop: 20,
-    minHeight: 56,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 16
-  },
-
-  save2: {
-    marginLeft: 12,
-    fontSize: 16,
-    lineHeight: 24,
-    fontWeight: "800",
-    color: "#FFFFFF"
-  },
-
-  save3: {
-    marginHorizontal: 12,
-    fontSize: 16,
-    lineHeight: 24,
-    fontWeight: "800",
-    color: "#FFFFFF"
-  },
-
-  layout: {
-    flex: 1,
-    backgroundColor: "#F4F9FF"
-  },
-
-  scrollContent: {
-    paddingHorizontal: 20,
-    paddingTop: 20,
-    paddingBottom: 32
-  },
-
+  savingButton: { backgroundColor: "#7CB3F8" },
+  enabledButton: { backgroundColor: "#1677F2" },
+  disabledButton: { backgroundColor: "#B7D3F7" },
+  savingText: { marginLeft: 12, fontSize: 16, lineHeight: 24, fontWeight: "800", color: "#FFFFFF" },
+  saveButtonText: { marginHorizontal: 12, fontSize: 16, lineHeight: 24, fontWeight: "800", color: "#FFFFFF" },
 });

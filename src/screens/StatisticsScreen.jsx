@@ -187,7 +187,7 @@ export default function StatisticsScreen() {
     >
       <Background screen="Statistics" />
       <ScrollView
-        style={styles.header3}
+        style={styles.flexContainer}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
         refreshControl={
@@ -222,23 +222,23 @@ export default function StatisticsScreen() {
 
         {/* Header */}
         <View style={styles.header}>
-          <View style={styles.header2}>
+          <View style={styles.headerIcon}>
             <Ionicons name="stats-chart" size={36} color="#1677F2" />
           </View>
-          <View style={styles.header3}>
-            <Text style={styles.header4}>
+          <View style={styles.flexContainer}>
+            <Text style={styles.headerTitle}>
               Statistics
             </Text>
-            <Text style={styles.header5}>
+            <Text style={styles.headerSubtitle}>
               Your spending overview for this month.
             </Text>
           </View>
         </View>
 
         {loading ? (
-          <View style={styles.header6}>
+          <View style={styles.loadingCard}>
             <ActivityIndicator size="small" color="#1677F2" />
-            <Text style={styles.header7}>
+            <Text style={styles.loadingText}>
               Loading statistics...
             </Text>
           </View>
@@ -246,31 +246,31 @@ export default function StatisticsScreen() {
           <>
             {/* Monthly Spending Card */}
         <>
-    <View style={styles.monthlySpendingCard_totalSpent}>
+    <View style={styles.spendingCard}>
               <View
                 pointerEvents="none"
-                style={styles.monthlySpendingCard_totalSpent2}
+                style={styles.purpleCircle}
               />
               <View
                 pointerEvents="none"
-                style={styles.monthlySpendingCard_totalSpent3}
+                style={styles.blueCircle}
               />
-              <View style={styles.monthlySpendingCard_topBar2}>
-                <View style={styles.monthlySpendingCard_totalSpent4}>
+              <View style={styles.topBarTitleRow}>
+                <View style={styles.spendingIcon}>
                   <Ionicons name="cash-outline" size={29} color="#FFFFFF" />
                 </View>
-                <View style={styles.monthlySpendingCard_header3}>
-                  <Text style={styles.monthlySpendingCard_totalSpent5}>
+                <View style={styles.flexContainer}>
+                  <Text style={styles.spendingLabel}>
                     Total Spent This Month
                   </Text>
                   <Text
                     numberOfLines={1}
                     adjustsFontSizeToFit
-                    style={styles.monthlySpendingCard_totalSpent6}
+                    style={styles.spendingAmount}
                   >
                     {formatCurrency(totalSpent)}
                   </Text>
-                  <Text style={styles.monthlySpendingCard_totalSpent7}>
+                  <Text style={styles.expenseCount}>
                     {expenses.length} expense
                     {expenses.length === 1 ? "" : "s"}
                   </Text>
@@ -280,34 +280,34 @@ export default function StatisticsScreen() {
   </>
         {/* Statistics Budget Card */}
         <>
-    <View style={styles.statisticsBudgetCard_budget}>
-              <View style={styles.statisticsBudgetCard_topBar2}>
-                <View style={styles.statisticsBudgetCard_budget2}>
+    <View style={styles.budgetCard}>
+              <View style={styles.topBarTitleRow}>
+                <View style={styles.budgetIcon}>
                   <Ionicons name="wallet" size={25} color="#1677F2" />
                 </View>
-                <Text style={styles.statisticsBudgetCard_budget3}>
+                <Text style={styles.cardTitle}>
                   Monthly Budget
                 </Text>
               </View>
-              <View style={styles.statisticsBudgetCard_budget4}>
-                <View style={styles.statisticsBudgetCard_budget5}>
-                  <Text style={styles.statisticsBudgetCard_budget6}>Budget</Text>
+              <View style={styles.budgetAmounts}>
+                <View style={styles.budgetAmountColumn}>
+                  <Text style={styles.budgetLabel}>Budget</Text>
                   <Text
                     numberOfLines={1}
                     adjustsFontSizeToFit
-                    style={styles.statisticsBudgetCard_budget7}
+                    style={styles.budgetAmount}
                   >
                     {formatCurrency(monthlyBudget)}
                   </Text>
                 </View>
-                <View style={styles.statisticsBudgetCard_budget8}>
-                  <Text style={styles.statisticsBudgetCard_budget6}>
+                <View style={styles.remainingColumn}>
+                  <Text style={styles.budgetLabel}>
                     {isOverBudget ? "Over Budget" : "Remaining"}
                   </Text>
                   <Text
                     numberOfLines={1}
                     adjustsFontSizeToFit
-                    style={[styles.statisticsBudgetCard_budget9, isOverBudget ? styles.statisticsBudgetCard_budgetState : styles.statisticsBudgetCard_budgetState2]}
+                    style={[styles.remainingAmount, isOverBudget ? styles.overBudgetText : styles.normalBudgetText]}
                   >
                     {isOverBudget
                       ? formatCurrency(Math.abs(remainingBudget))
@@ -318,24 +318,24 @@ export default function StatisticsScreen() {
 
               {monthlyBudget > 0 ? (
                 <>
-                  <View style={styles.statisticsBudgetCard_budget10}>
+                  <View style={styles.progressTrack}>
                     <View
-                      style={[[styles.statisticsBudgetCard_budget11, isOverBudget ? styles.statisticsBudgetCard_budgetState3 : styles.statisticsBudgetCard_budgetState4], {
+                      style={[[styles.progressFill, isOverBudget ? styles.overBudgetFill : styles.normalBudgetFill], {
                         width: `${budgetBarPercentage}%`,
                       }]}
                     />
                   </View>
                   <Text
-                    style={[styles.statisticsBudgetCard_budget12, isOverBudget
-                        ? styles.statisticsBudgetCard_budgetState5
-                        : styles.statisticsBudgetCard_budgetState6]}
+                    style={[styles.progressMessage, isOverBudget
+                        ? styles.overBudgetMessage
+                        : styles.normalBudgetMessage]}
                   >
                     {actualBudgetPercentage.toFixed(1)}%{" of your budget used"}
                   </Text>
                 </>
               ) : (
                 <TouchableOpacity
-                  style={styles.statisticsBudgetCard_budget13}
+                  style={styles.setBudgetButton}
                   onPress={() => navigation.navigate("Budget")}
                   activeOpacity={0.8}
                   accessibilityRole="button"
@@ -346,7 +346,7 @@ export default function StatisticsScreen() {
                     size={19}
                     color="#1677F2"
                   />
-                  <Text style={styles.statisticsBudgetCard_budget14}>
+                  <Text style={styles.setBudgetText}>
                     Set a monthly budget
                   </Text>
                 </TouchableOpacity>
@@ -355,21 +355,21 @@ export default function StatisticsScreen() {
   </>
         {/* Weekly Spending Chart */}
         <>
-    <View style={styles.weeklySpendingChart_budget}>
-              <View style={styles.weeklySpendingChart_last7Days}>
-                <View style={styles.weeklySpendingChart_last7Days2}>
+    <View style={styles.budgetCard}>
+              <View style={styles.chartHeader}>
+                <View style={styles.chartIcon}>
                   <Ionicons name="bar-chart" size={24} color="#6B54F5" />
                 </View>
-                <View style={styles.weeklySpendingChart_header3}>
-                  <Text style={styles.weeklySpendingChart_budget3}>
+                <View style={styles.flexContainer}>
+                  <Text style={styles.cardTitle}>
                     Last 7 Days
                   </Text>
-                  <Text style={styles.weeklySpendingChart_last7Days3}>
+                  <Text style={styles.cardSubtitle}>
                     Your daily spending
                   </Text>
                 </View>
               </View>
-              <View style={styles.weeklySpendingChart_last7Days4}>
+              <View style={styles.chartRow}>
                 {lastSevenDays.map((day) => {
                   const barHeight =
                     day.total > 0
@@ -377,23 +377,23 @@ export default function StatisticsScreen() {
                       : 0;
 
                   return (
-                    <View key={day.date} style={styles.weeklySpendingChart_last7Days5}>
+                    <View key={day.date} style={styles.chartColumn}>
                       <Text
                         numberOfLines={1}
                         adjustsFontSizeToFit
                         minimumFontScale={0.7}
-                        style={styles.weeklySpendingChart_last7Days6}
+                        style={styles.chartAmount}
                       >
                         {formatCompactCurrency(day.total)}
                       </Text>
-                      <View style={styles.weeklySpendingChart_last7Days7}>
+                      <View style={styles.chartTrack}>
                         <View
-                          style={[styles.weeklySpendingChart_last7Days8, {
+                          style={[styles.chartBar, {
                             height: barHeight,
                           }]}
                         />
                       </View>
-                      <Text style={styles.weeklySpendingChart_last7Days9}>
+                      <Text style={styles.chartDay}>
                         {day.label}
                       </Text>
                     </View>
@@ -404,67 +404,67 @@ export default function StatisticsScreen() {
   </>
         {/* Category Breakdown */}
         <>
-    <View style={styles.categoryBreakdown_budget}>
-              <View style={styles.categoryBreakdown_topBar2}>
-                <View style={styles.categoryBreakdown_categoryBreakdown}>
+    <View style={styles.budgetCard}>
+              <View style={styles.topBarTitleRow}>
+                <View style={styles.categoryIcon}>
                   <Ionicons name="pie-chart" size={24} color="#F59E0B" />
                 </View>
-                <View style={styles.categoryBreakdown_header3}>
-                  <Text style={styles.categoryBreakdown_budget3}>
+                <View style={styles.flexContainer}>
+                  <Text style={styles.cardTitle}>
                     Spending by Category
                   </Text>
-                  <Text style={styles.categoryBreakdown_last7Days3}>
+                  <Text style={styles.cardSubtitle}>
                     Where your money went this month
                   </Text>
                 </View>
               </View>
 
               {categoryTotals.length === 0 ? (
-                <View style={styles.categoryBreakdown_categoryBreakdown2}>
-                  <View style={styles.categoryBreakdown_categoryBreakdown3}>
+                <View style={styles.emptyCard}>
+                  <View style={styles.emptyIcon}>
                     <Ionicons
                       name="pie-chart-outline"
                       size={27}
                       color="#1677F2"
                     />
                   </View>
-                  <Text style={styles.categoryBreakdown_categoryBreakdown4}>
+                  <Text style={styles.emptyTitle}>
                     No spending data yet
                   </Text>
-                  <Text style={styles.categoryBreakdown_categoryBreakdown5}>
+                  <Text style={styles.emptyMessage}>
                     Add expenses to see your category breakdown.
                   </Text>
                   {/* Add expense button */}
                   <TouchableOpacity
-                    style={styles.categoryBreakdown_categoryBreakdown6}
+                    style={styles.addExpenseButton}
                     onPress={() => navigation.navigate("AddExpense")}
                     activeOpacity={0.85}
                     accessibilityRole="button"
                     accessibilityLabel="Add expense"
                   >
                     <Ionicons name="add" size={18} color="#FFFFFF" />
-                    <Text style={styles.categoryBreakdown_categoryBreakdown7}>
+                    <Text style={styles.addExpenseText}>
                       Add Expense
                     </Text>
                   </TouchableOpacity>
                 </View>
               ) : (
-                <View style={styles.categoryBreakdown_categoryBreakdown8}>
+                <View style={styles.categoryList}>
                   {categoryTotals.map((category) => (
-                    <View key={category.id} style={styles.categoryBreakdown_categoryBreakdown9}>
-                      <View style={styles.categoryBreakdown_categoryBreakdown10}>
-                        <View style={styles.categoryBreakdown_categoryBreakdown11}>
-                          <View style={styles.categoryBreakdown_categoryBreakdown12}>
+                    <View key={category.id} style={styles.categoryItem}>
+                      <View style={styles.categoryRow}>
+                        <View style={styles.categoryDetails}>
+                          <View style={styles.categoryItemIcon}>
                             <Ionicons name={category.icon || "folder-outline"} size={24} color="#B7791F" />
                           </View>
-                          <View style={styles.categoryBreakdown_categoryBreakdown14}>
+                          <View style={styles.categoryText}>
                             <Text
                               numberOfLines={1}
-                              style={styles.categoryBreakdown_categoryBreakdown15}
+                              style={styles.categoryName}
                             >
                               {category.name}
                             </Text>
-                            <Text style={styles.categoryBreakdown_categoryBreakdown16}>
+                            <Text style={styles.categoryPercent}>
                               {category.percentage.toFixed(1)}% of spending
                             </Text>
                           </View>
@@ -472,14 +472,14 @@ export default function StatisticsScreen() {
                         <Text
                           numberOfLines={1}
                           adjustsFontSizeToFit
-                          style={styles.categoryBreakdown_categoryBreakdown17}
+                          style={styles.categoryAmount}
                         >
                           {formatCurrency(category.total)}
                         </Text>
                       </View>
-                      <View style={styles.categoryBreakdown_categoryBreakdown18}>
+                      <View style={styles.categoryTrack}>
                         <View
-                          style={[styles.categoryBreakdown_categoryBreakdown19, {
+                          style={[styles.categoryFill, {
                             width: `${Math.min(category.percentage, 100)}%`,
                           }]}
                         />
@@ -499,550 +499,131 @@ export default function StatisticsScreen() {
 }
 
 // Styles for this UI.
+// Screen styles: compact groups with descriptive names.
 const styles = StyleSheet.create({
-
-  monthlySpendingCard_topBar2: {
-    flexDirection: "row",
-    alignItems: "center"
+  layout: { flex: 1, backgroundColor: "#F4F9FF" },
+  flexContainer: { flex: 1 },
+  scrollContent: { paddingHorizontal: 20, paddingTop: 20, paddingBottom: 40 },
+  topBar: { marginBottom: 24, flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  topBarTitleRow: { flexDirection: "row", alignItems: "center" },
+  topBarIcon: {
+    marginRight: 12, height: 48, width: 48, alignItems: "center", justifyContent: "center",
+    borderRadius: 16, backgroundColor: "#1677F2"
   },
-
-  monthlySpendingCard_header3: {
-    flex: 1
+  topBarTitle: { fontSize: 24, lineHeight: 32, fontWeight: "800", color: "#071B46" },
+  settingsButton: {
+    height: 48, width: 48, alignItems: "center", justifyContent: "center", borderRadius: 9999,
+    borderWidth: 1, borderColor: "#E3EDF8", backgroundColor: "#FFFFFF"
   },
-
-  monthlySpendingCard_totalSpent: {
-    overflow: "hidden",
-    borderRadius: 28,
-    backgroundColor: "#174EAE",
-    paddingHorizontal: 20,
+  header: { marginBottom: 24, flexDirection: "row", alignItems: "center" },
+  headerIcon: {
+    marginRight: 16, height: 70, width: 70, alignItems: "center", justifyContent: "center",
+    borderRadius: 22, backgroundColor: "#E7F1FF"
+  },
+  headerTitle: { fontSize: 32, fontWeight: "800", color: "#071B46" },
+  headerSubtitle: { marginTop: 4, fontSize: 15, color: "#65758B" },
+  loadingCard: {
+    alignItems: "center", borderRadius: 24, borderWidth: 1, borderColor: "#E3EDF8",
+    backgroundColor: "#FFFFFF", paddingHorizontal: 20, paddingVertical: 48
+  },
+  loadingText: { marginTop: 12, fontSize: 14, lineHeight: 20, color: "#718096" },
+  spendingCard: {
+    overflow: "hidden", borderRadius: 28, backgroundColor: "#174EAE", paddingHorizontal: 20,
     paddingVertical: 24
   },
-
-  monthlySpendingCard_totalSpent2: {
-    position: "absolute",
-    right: -64,
-    top: -80,
-    height: 208,
-    width: 208,
-    borderRadius: 9999,
+  purpleCircle: {
+    position: "absolute", right: -64, top: -80, height: 208, width: 208, borderRadius: 9999,
     backgroundColor: "#674EF3"
   },
-
-  monthlySpendingCard_totalSpent3: {
-    position: "absolute",
-    bottom: -128,
-    right: 24,
-    height: 224,
-    width: 224,
-    borderRadius: 9999,
+  blueCircle: {
+    position: "absolute", bottom: -128, right: 24, height: 224, width: 224, borderRadius: 9999,
     backgroundColor: "#315AE2"
   },
-
-  monthlySpendingCard_totalSpent4: {
-    marginRight: 16,
-    height: 56,
-    width: 56,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 9999,
-    backgroundColor: "rgba(255, 255, 255, 0.15)"
+  spendingIcon: {
+    marginRight: 16, height: 56, width: 56, alignItems: "center", justifyContent: "center",
+    borderRadius: 9999, backgroundColor: "rgba(255, 255, 255, 0.15)"
   },
-
-  monthlySpendingCard_totalSpent5: {
-    fontSize: 15,
-    color: "rgba(255, 255, 255, 0.8)"
+  spendingLabel: { fontSize: 15, color: "rgba(255, 255, 255, 0.8)" },
+  spendingAmount: { marginTop: 4, fontSize: 34, fontWeight: "800", color: "#FFFFFF" },
+  expenseCount: { marginTop: 8, fontSize: 14, lineHeight: 20, color: "rgba(255, 255, 255, 0.7)" },
+  budgetCard: {
+    marginTop: 24, borderRadius: 26, borderWidth: 1, borderColor: "#E3EDF8",
+    backgroundColor: "#FFFFFF", padding: 20
   },
-
-  monthlySpendingCard_totalSpent6: {
-    marginTop: 4,
-    fontSize: 34,
-    fontWeight: "800",
-    color: "#FFFFFF"
+  budgetIcon: {
+    marginRight: 12, height: 48, width: 48, alignItems: "center", justifyContent: "center",
+    borderRadius: 9999, backgroundColor: "#EAF3FF"
   },
-
-  monthlySpendingCard_totalSpent7: {
-    marginTop: 8,
-    fontSize: 14,
-    lineHeight: 20,
-    color: "rgba(255, 255, 255, 0.7)"
+  cardTitle: { fontSize: 22, fontWeight: "800", color: "#071B46" },
+  budgetAmounts: { marginTop: 20, flexDirection: "row" },
+  budgetAmountColumn: { marginRight: 12, flex: 1 },
+  budgetLabel: { fontSize: 14, lineHeight: 20, color: "#718096" },
+  budgetAmount: { marginTop: 4, fontSize: 20, lineHeight: 28, fontWeight: "800", color: "#071B46" },
+  remainingColumn: { flex: 1, alignItems: "flex-end" },
+  remainingAmount: { marginTop: 4, fontSize: 20, lineHeight: 28, fontWeight: "800" },
+  overBudgetText: { color: "#E91E63" },
+  normalBudgetText: { color: "#071B46" },
+  progressTrack: { marginTop: 20, height: 12, overflow: "hidden", borderRadius: 9999, backgroundColor: "#E4ECF5" },
+  progressFill: { height: "100%", borderRadius: 9999 },
+  overBudgetFill: { backgroundColor: "#E91E63" },
+  normalBudgetFill: { backgroundColor: "#3D88F7" },
+  progressMessage: { marginTop: 12, fontSize: 14, lineHeight: 20 },
+  overBudgetMessage: { fontWeight: "600", color: "#E91E63" },
+  normalBudgetMessage: { color: "#65758B" },
+  setBudgetButton: {
+    marginTop: 20, flexDirection: "row", alignItems: "center", justifyContent: "center",
+    borderRadius: 16, backgroundColor: "#EAF4FF", paddingHorizontal: 16, paddingVertical: 12
   },
-
-  statisticsBudgetCard_topBar2: {
-    flexDirection: "row",
-    alignItems: "center"
+  setBudgetText: { marginLeft: 8, fontSize: 14, lineHeight: 20, fontWeight: "700", color: "#1677F2" },
+  chartHeader: { marginBottom: 4, flexDirection: "row", alignItems: "center" },
+  chartIcon: {
+    marginRight: 12, height: 48, width: 48, alignItems: "center", justifyContent: "center",
+    borderRadius: 9999, backgroundColor: "#EEE9FF"
   },
-
-  statisticsBudgetCard_budget: {
-    marginTop: 24,
-    borderRadius: 26,
-    borderWidth: 1,
-    borderColor: "#E3EDF8",
-    backgroundColor: "#FFFFFF",
-    padding: 20
-  },
-
-  statisticsBudgetCard_budget2: {
-    marginRight: 12,
-    height: 48,
-    width: 48,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 9999,
-    backgroundColor: "#EAF3FF"
-  },
-
-  statisticsBudgetCard_budget3: {
-    fontSize: 22,
-    fontWeight: "800",
-    color: "#071B46"
-  },
-
-  statisticsBudgetCard_budget4: {
-    marginTop: 20,
-    flexDirection: "row"
-  },
-
-  statisticsBudgetCard_budget5: {
-    marginRight: 12,
-    flex: 1
-  },
-
-  statisticsBudgetCard_budget6: {
-    fontSize: 14,
-    lineHeight: 20,
-    color: "#718096"
-  },
-
-  statisticsBudgetCard_budget7: {
-    marginTop: 4,
-    fontSize: 20,
-    lineHeight: 28,
-    fontWeight: "800",
-    color: "#071B46"
-  },
-
-  statisticsBudgetCard_budget8: {
-    flex: 1,
-    alignItems: "flex-end"
-  },
-
-  statisticsBudgetCard_budgetState: {
-    color: "#E91E63"
-  },
-
-  statisticsBudgetCard_budgetState2: {
-    color: "#071B46"
-  },
-
-  statisticsBudgetCard_budget9: {
-    marginTop: 4,
-    fontSize: 20,
-    lineHeight: 28,
-    fontWeight: "800"
-  },
-
-  statisticsBudgetCard_budget10: {
-    marginTop: 20,
-    height: 12,
-    overflow: "hidden",
-    borderRadius: 9999,
-    backgroundColor: "#E4ECF5"
-  },
-
-  statisticsBudgetCard_budgetState3: {
-    backgroundColor: "#E91E63"
-  },
-
-  statisticsBudgetCard_budgetState4: {
-    backgroundColor: "#3D88F7"
-  },
-
-  statisticsBudgetCard_budget11: {
-    height: "100%",
-    borderRadius: 9999
-  },
-
-  statisticsBudgetCard_budgetState5: {
-    fontWeight: "600",
-    color: "#E91E63"
-  },
-
-  statisticsBudgetCard_budgetState6: {
-    color: "#65758B"
-  },
-
-  statisticsBudgetCard_budget12: {
-    marginTop: 12,
-    fontSize: 14,
-    lineHeight: 20
-  },
-
-  statisticsBudgetCard_budget13: {
-    marginTop: 20,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 16,
-    backgroundColor: "#EAF4FF",
-    paddingHorizontal: 16,
-    paddingVertical: 12
-  },
-
-  statisticsBudgetCard_budget14: {
-    marginLeft: 8,
-    fontSize: 14,
-    lineHeight: 20,
-    fontWeight: "700",
-    color: "#1677F2"
-  },
-
-  weeklySpendingChart_header3: {
-    flex: 1
-  },
-
-  weeklySpendingChart_budget: {
-    marginTop: 24,
-    borderRadius: 26,
-    borderWidth: 1,
-    borderColor: "#E3EDF8",
-    backgroundColor: "#FFFFFF",
-    padding: 20
-  },
-
-  weeklySpendingChart_budget3: {
-    fontSize: 22,
-    fontWeight: "800",
-    color: "#071B46"
-  },
-
-  weeklySpendingChart_last7Days: {
-    marginBottom: 4,
-    flexDirection: "row",
-    alignItems: "center"
-  },
-
-  weeklySpendingChart_last7Days2: {
-    marginRight: 12,
-    height: 48,
-    width: 48,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 9999,
-    backgroundColor: "#EEE9FF"
-  },
-
-  weeklySpendingChart_last7Days3: {
-    marginTop: 2,
-    fontSize: 14,
-    lineHeight: 20,
-    color: "#718096"
-  },
-
-  weeklySpendingChart_last7Days4: {
-    marginTop: 24,
-    flexDirection: "row",
-    alignItems: "flex-end",
-    justifyContent: "space-between"
-  },
-
-  weeklySpendingChart_last7Days5: {
-    flex: 1,
-    alignItems: "center"
-  },
-
-  weeklySpendingChart_last7Days6: {
-    marginBottom: 8,
-    width: "100%",
-    textAlign: "center",
-    fontSize: 10,
-    fontWeight: "600",
+  cardSubtitle: { marginTop: 2, fontSize: 14, lineHeight: 20, color: "#718096" },
+  chartRow: { marginTop: 24, flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between" },
+  chartColumn: { flex: 1, alignItems: "center" },
+  chartAmount: {
+    marginBottom: 8, width: "100%", textAlign: "center", fontSize: 10, fontWeight: "600",
     color: "#17335F"
   },
-
-  weeklySpendingChart_last7Days7: {
-    height: 120,
-    width: 28,
-    alignItems: "center",
-    justifyContent: "flex-end",
-    overflow: "hidden",
-    borderRadius: 12,
-    backgroundColor: "#F0F5FB"
+  chartTrack: {
+    height: 120, width: 28, alignItems: "center", justifyContent: "flex-end", overflow: "hidden",
+    borderRadius: 12, backgroundColor: "#F0F5FB"
   },
-
-  weeklySpendingChart_last7Days8: {
-    width: "100%",
-    borderRadius: 12,
-    backgroundColor: "#4A84F5"
+  chartBar: { width: "100%", borderRadius: 12, backgroundColor: "#4A84F5" },
+  chartDay: { marginTop: 8, fontSize: 10, fontWeight: "500", color: "#65758B" },
+  categoryIcon: {
+    marginRight: 12, height: 48, width: 48, alignItems: "center", justifyContent: "center",
+    borderRadius: 9999, backgroundColor: "#FFF1D8"
   },
-
-  weeklySpendingChart_last7Days9: {
-    marginTop: 8,
-    fontSize: 10,
-    fontWeight: "500",
-    color: "#65758B"
+  emptyCard: {
+    marginTop: 24, alignItems: "center", borderRadius: 16, backgroundColor: "#F8FBFF",
+    paddingHorizontal: 20, paddingVertical: 32
   },
-
-  categoryBreakdown_topBar2: {
-    flexDirection: "row",
-    alignItems: "center"
-  },
-
-  categoryBreakdown_header3: {
-    flex: 1
-  },
-
-  categoryBreakdown_budget: {
-    marginTop: 24,
-    borderRadius: 26,
-    borderWidth: 1,
-    borderColor: "#E3EDF8",
-    backgroundColor: "#FFFFFF",
-    padding: 20
-  },
-
-  categoryBreakdown_budget3: {
-    fontSize: 22,
-    fontWeight: "800",
-    color: "#071B46"
-  },
-
-  categoryBreakdown_last7Days3: {
-    marginTop: 2,
-    fontSize: 14,
-    lineHeight: 20,
-    color: "#718096"
-  },
-
-  categoryBreakdown_categoryBreakdown: {
-    marginRight: 12,
-    height: 48,
-    width: 48,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 9999,
-    backgroundColor: "#FFF1D8"
-  },
-
-  categoryBreakdown_categoryBreakdown2: {
-    marginTop: 24,
-    alignItems: "center",
-    borderRadius: 16,
-    backgroundColor: "#F8FBFF",
-    paddingHorizontal: 20,
-    paddingVertical: 32
-  },
-
-  categoryBreakdown_categoryBreakdown3: {
-    height: 56,
-    width: 56,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 9999,
+  emptyIcon: {
+    height: 56, width: 56, alignItems: "center", justifyContent: "center", borderRadius: 9999,
     backgroundColor: "#EAF3FF"
   },
-
-  categoryBreakdown_categoryBreakdown4: {
-    marginTop: 12,
-    fontWeight: "700",
-    color: "#17335F"
+  emptyTitle: { marginTop: 12, fontWeight: "700", color: "#17335F" },
+  emptyMessage: { marginTop: 4, textAlign: "center", fontSize: 14, lineHeight: 20, color: "#718096" },
+  addExpenseButton: {
+    marginTop: 16, flexDirection: "row", alignItems: "center", borderRadius: 12,
+    backgroundColor: "#1677F2", paddingHorizontal: 16, paddingVertical: 10
   },
-
-  categoryBreakdown_categoryBreakdown5: {
-    marginTop: 4,
-    textAlign: "center",
-    fontSize: 14,
-    lineHeight: 20,
-    color: "#718096"
-  },
-
-  categoryBreakdown_categoryBreakdown6: {
-    marginTop: 16,
-    flexDirection: "row",
-    alignItems: "center",
-    borderRadius: 12,
-    backgroundColor: "#1677F2",
-    paddingHorizontal: 16,
-    paddingVertical: 10
-  },
-
-  categoryBreakdown_categoryBreakdown7: {
-    marginLeft: 8,
-    fontSize: 14,
-    lineHeight: 20,
-    fontWeight: "700",
-    color: "#FFFFFF"
-  },
-
-  categoryBreakdown_categoryBreakdown8: {
-    marginTop: 8
-  },
-
-  categoryBreakdown_categoryBreakdown9: {
-    marginTop: 20
-  },
-
-  categoryBreakdown_categoryBreakdown10: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between"
-  },
-
-  categoryBreakdown_categoryBreakdown11: {
-    marginRight: 12,
-    flex: 1,
-    flexDirection: "row",
-    alignItems: "center"
-  },
-
-  categoryBreakdown_categoryBreakdown12: {
-    height: 44,
-    width: 44,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 9999,
+  addExpenseText: { marginLeft: 8, fontSize: 14, lineHeight: 20, fontWeight: "700", color: "#FFFFFF" },
+  categoryList: { marginTop: 8 },
+  categoryItem: { marginTop: 20 },
+  categoryRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  categoryDetails: { marginRight: 12, flex: 1, flexDirection: "row", alignItems: "center" },
+  categoryItemIcon: {
+    height: 44, width: 44, alignItems: "center", justifyContent: "center", borderRadius: 9999,
     backgroundColor: "#F7FAFD"
   },
-
-  categoryBreakdown_categoryBreakdown13: {
-    fontSize: 20,
-    lineHeight: 28
-  },
-
-  categoryBreakdown_categoryBreakdown14: {
-    marginLeft: 12,
-    flex: 1
-  },
-
-  categoryBreakdown_categoryBreakdown15: {
-    fontWeight: "700",
-    color: "#071B46"
-  },
-
-  categoryBreakdown_categoryBreakdown16: {
-    marginTop: 2,
-    fontSize: 12,
-    lineHeight: 16,
-    color: "#718096"
-  },
-
-  categoryBreakdown_categoryBreakdown17: {
-    maxWidth: "38%",
-    fontWeight: "800",
-    color: "#071B46"
-  },
-
-  categoryBreakdown_categoryBreakdown18: {
-    marginTop: 12,
-    height: 10,
-    overflow: "hidden",
-    borderRadius: 9999,
-    backgroundColor: "#E8EEF5"
-  },
-
-  categoryBreakdown_categoryBreakdown19: {
-    height: "100%",
-    borderRadius: 9999,
-    backgroundColor: "#1677F2"
-  },
-
-  topBar: {
-    marginBottom: 24,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between"
-  },
-
-  topBarTitleRow: {
-    flexDirection: "row",
-    alignItems: "center"
-  },
-
-  topBarIcon: {
-    marginRight: 12,
-    height: 48,
-    width: 48,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 16,
-    backgroundColor: "#1677F2"
-  },
-
-  topBarTitle: {
-    fontSize: 24,
-    lineHeight: 32,
-    fontWeight: "800",
-    color: "#071B46"
-  },
-
-  settingsButton: {
-    height: 48,
-    width: 48,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 9999,
-    borderWidth: 1,
-    borderColor: "#E3EDF8",
-    backgroundColor: "#FFFFFF"
-  },
-
-  header: {
-    marginBottom: 24,
-    flexDirection: "row",
-    alignItems: "center"
-  },
-
-  header2: {
-    marginRight: 16,
-    height: 70,
-    width: 70,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 22,
-    backgroundColor: "#E7F1FF"
-  },
-
-  header3: {
-    flex: 1
-  },
-
-  header4: {
-    fontSize: 32,
-    fontWeight: "800",
-    color: "#071B46"
-  },
-
-  header5: {
-    marginTop: 4,
-    fontSize: 15,
-    color: "#65758B"
-  },
-
-  header6: {
-    alignItems: "center",
-    borderRadius: 24,
-    borderWidth: 1,
-    borderColor: "#E3EDF8",
-    backgroundColor: "#FFFFFF",
-    paddingHorizontal: 20,
-    paddingVertical: 48
-  },
-
-  header7: {
-    marginTop: 12,
-    fontSize: 14,
-    lineHeight: 20,
-    color: "#718096"
-  },
-
-  layout: {
-    flex: 1,
-    backgroundColor: "#F4F9FF"
-  },
-
-  scrollContent: {
-    paddingHorizontal: 20,
-    paddingTop: 20,
-    paddingBottom: 40
-  },
-
+  categoryText: { marginLeft: 12, flex: 1 },
+  categoryName: { fontWeight: "700", color: "#071B46" },
+  categoryPercent: { marginTop: 2, fontSize: 12, lineHeight: 16, color: "#718096" },
+  categoryAmount: { maxWidth: "38%", fontWeight: "800", color: "#071B46" },
+  categoryTrack: { marginTop: 12, height: 10, overflow: "hidden", borderRadius: 9999, backgroundColor: "#E8EEF5" },
+  categoryFill: { height: "100%", borderRadius: 9999, backgroundColor: "#1677F2" },
 });

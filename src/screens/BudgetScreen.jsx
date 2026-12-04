@@ -142,33 +142,33 @@ export default function BudgetScreen() {
     >
       <Background screen="Budget" />
       <KeyboardAvoidingView
-        style={styles.hero3}
+        style={styles.flexContainer}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         <ScrollView
-          style={styles.hero3}
+          style={styles.flexContainer}
           contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
           {/* Top brand row */}
-          <View style={styles.topBrandRow}>
-            <View style={styles.topBrandRow2}>
-              <View style={styles.topBrandRow3}>
+          <View style={styles.topBar}>
+            <View style={styles.rowCenter}>
+              <View style={styles.topBarIcon}>
                 <Ionicons name="wallet" size={25} color="#FFFFFF" />
               </View>
               <View>
-                <Text style={styles.topBrandRow4}>
+                <Text style={styles.topBarTitle}>
                   PesoTrack
                 </Text>
-                <Text style={styles.topBrandRow5}>
+                <Text style={styles.topBarSubtitle}>
                   Plan today. Build tomorrow.
                 </Text>
               </View>
             </View>
             {/* Settings shortcut button */}
             <TouchableOpacity
-              style={styles.topBrandRow6}
+              style={styles.settingsButton}
               onPress={() => navigation.navigate("Settings")}
               activeOpacity={0.8}
               accessibilityRole="button"
@@ -179,39 +179,39 @@ export default function BudgetScreen() {
           </View>
 
           {/* Hero */}
-          <View style={styles.hero}>
-            <View style={styles.topBrandRow2}>
-              <View style={styles.hero2}>
+          <View style={styles.intro}>
+            <View style={styles.rowCenter}>
+              <View style={styles.introIcon}>
                 <Ionicons name="cash-outline" size={38} color="#1677F2" />
               </View>
-              <View style={styles.hero3}>
-                <Text style={styles.hero4}>
+              <View style={styles.flexContainer}>
+                <Text style={styles.introTitle}>
                   Monthly
                 </Text>
-                <Text style={styles.hero5}>
+                <Text style={styles.introAccent}>
                   Budget
                 </Text>
               </View>
             </View>
-            <Text style={styles.hero6}>
+            <Text style={styles.introDescription}>
               Set how much you want to spend this month.
             </Text>
           </View>
 
           {/* Budget card */}
           <View style={styles.budgetCard}>
-            <View style={styles.budgetCard2}>
-              <View style={styles.topBrandRow2}>
-                <View style={styles.budgetCard3}>
-                  <Text style={styles.budgetCard4}>
+            <View style={styles.budgetHeader}>
+              <View style={styles.rowCenter}>
+                <View style={styles.budgetIcon}>
+                  <Text style={styles.currencyIconText}>
                     ₱
                   </Text>
                 </View>
                 <View>
-                  <Text style={styles.budgetCard5}>
+                  <Text style={styles.budgetTitle}>
                     Budget Amount
                   </Text>
-                  <Text style={styles.budgetCard6}>
+                  <Text style={styles.monthLabel}>
                     {currentMonthLabel}
                   </Text>
                 </View>
@@ -219,21 +219,21 @@ export default function BudgetScreen() {
             </View>
 
             {loadingBudget ? (
-              <View style={styles.budgetCard7}>
+              <View style={styles.loadingBox}>
                 <ActivityIndicator size="small" color="#1677F2" />
-                <Text style={styles.budgetCard8}>
+                <Text style={styles.loadingText}>
                   Loading budget...
                 </Text>
               </View>
             ) : (
-              <View style={styles.budgetCard9}>
-                <Text style={styles.budgetCard10}>
+              <View style={styles.budgetInputRow}>
+                <Text style={styles.currencySymbol}>
                   ₱
                 </Text>
-                <View style={styles.budgetCard11} />
+                <View style={styles.inputDivider} />
                 {/* Budget amount input field */}
                 <TextInput
-                  style={styles.layout2}
+                  style={styles.budgetInput}
                   value={budget}
                   onChangeText={handleBudgetChange}
                   keyboardType="decimal-pad"
@@ -247,12 +247,12 @@ export default function BudgetScreen() {
                 />
               </View>
             )}
-            <Text style={styles.budgetCard12}>
+            <Text style={styles.budgetHint}>
               Enter 0 if you do not want to set a spending limit for this month.
             </Text>
             {/* Save or navigation button */}
             <TouchableOpacity
-              style={[styles.budgetCard13, saving || loadingBudget ? styles.budgetCardState : styles.budgetCardState2]}
+              style={[styles.saveBudgetButton, saving || loadingBudget ? styles.disabledButton : styles.enabledButton]}
               onPress={handleSave}
               disabled={saving || loadingBudget}
               activeOpacity={0.85}
@@ -262,14 +262,14 @@ export default function BudgetScreen() {
               {saving ? (
                 <>
                   <ActivityIndicator size="small" color="#FFFFFF" />
-                  <Text style={styles.budgetCard14}>
+                  <Text style={styles.savingText}>
                     Saving...
                   </Text>
                 </>
               ) : (
                 <>
                   <Ionicons name="save-outline" size={22} color="#FFFFFF" />
-                  <Text style={styles.budgetCard15}>
+                  <Text style={styles.saveButtonText}>
                     Save Budget
                   </Text>
                   <Ionicons name="arrow-forward" size={22} color="#FFFFFF" />
@@ -279,13 +279,13 @@ export default function BudgetScreen() {
           </View>
 
           {/* Tip */}
-          <View style={styles.tip}>
-            <View style={styles.tip2}>
+          <View style={styles.tipCard}>
+            <View style={styles.tipIcon}>
               <Ionicons name="bulb-outline" size={20} color="#1677F2" />
             </View>
-            <View style={styles.hero3}>
-              <Text style={styles.tip3}>Budget tip</Text>
-              <Text style={styles.tip4}>
+            <View style={styles.flexContainer}>
+              <Text style={styles.tipTitle}>Budget tip</Text>
+              <Text style={styles.tipText}>
                 Choose an amount that covers your regular expenses while leaving
                 room for savings and unexpected costs.
               </Text>
@@ -298,268 +298,69 @@ export default function BudgetScreen() {
 }
 
 // Styles for this UI.
+// Screen styles: compact groups with descriptive names.
 const styles = StyleSheet.create({
-  topBrandRow: {
-    marginBottom: 28,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between"
+  layout: { flex: 1, backgroundColor: "#F4F9FF" },
+  flexContainer: { flex: 1 },
+  scrollContent: { flexGrow: 1, paddingHorizontal: 20, paddingTop: 20, paddingBottom: 40 },
+  topBar: { marginBottom: 28, flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  rowCenter: { flexDirection: "row", alignItems: "center" },
+  topBarIcon: {
+    marginRight: 12, height: 48, width: 48, alignItems: "center", justifyContent: "center",
+    borderRadius: 16, backgroundColor: "#1677F2"
   },
-
-  topBrandRow2: {
-    flexDirection: "row",
-    alignItems: "center"
+  topBarTitle: { fontSize: 24, fontWeight: "800", color: "#071B46" },
+  topBarSubtitle: { marginTop: 2, fontSize: 14, lineHeight: 20, color: "#66758D" },
+  settingsButton: {
+    height: 48, width: 48, alignItems: "center", justifyContent: "center", borderRadius: 9999,
+    borderWidth: 1, borderColor: "#E3EDF8", backgroundColor: "#FFFFFF"
   },
-
-  topBrandRow3: {
-    marginRight: 12,
-    height: 48,
-    width: 48,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 16,
-    backgroundColor: "#1677F2"
+  intro: { marginBottom: 28 },
+  introIcon: {
+    marginRight: 16, height: 74, width: 74, alignItems: "center", justifyContent: "center",
+    borderRadius: 24, backgroundColor: "#EAF3FF"
   },
-
-  topBrandRow4: {
-    fontSize: 24,
-    fontWeight: "800",
-    color: "#071B46"
+  introTitle: { fontSize: 38, fontWeight: "800", lineHeight: 42, color: "#071B46" },
+  introAccent: { fontSize: 38, fontWeight: "800", lineHeight: 42, color: "#1677F2" },
+  introDescription: { marginTop: 20, maxWidth: 310, fontSize: 17, lineHeight: 28, color: "#586A84" },
+  budgetCard: { borderRadius: 28, borderWidth: 1, borderColor: "#E0EBF6", backgroundColor: "#FFFFFF", padding: 24 },
+  budgetHeader: { marginBottom: 20, flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  budgetIcon: {
+    marginRight: 12, height: 48, width: 48, alignItems: "center", justifyContent: "center",
+    borderRadius: 9999, backgroundColor: "#DDEEFF"
   },
-
-  topBrandRow5: {
-    marginTop: 2,
-    fontSize: 14,
-    lineHeight: 20,
-    color: "#66758D"
+  currencyIconText: { fontSize: 27, fontWeight: "800", color: "#12305D" },
+  budgetTitle: { fontSize: 22, fontWeight: "800", color: "#071B46" },
+  monthLabel: { marginTop: 2, fontSize: 12, lineHeight: 16, color: "#718096" },
+  loadingBox: {
+    minHeight: 72, alignItems: "center", justifyContent: "center", borderRadius: 16, borderWidth: 1,
+    borderColor: "#D7E5F4", backgroundColor: "#F8FBFF"
   },
-
-  topBrandRow6: {
-    height: 48,
-    width: 48,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 9999,
-    borderWidth: 1,
-    borderColor: "#E3EDF8",
-    backgroundColor: "#FFFFFF"
+  loadingText: { marginTop: 8, fontSize: 12, lineHeight: 16, color: "#718096" },
+  budgetInputRow: {
+    flexDirection: "row", alignItems: "center", borderRadius: 16, borderWidth: 1,
+    borderColor: "#D7E5F4", backgroundColor: "#F8FBFF", paddingHorizontal: 16
   },
-
-  hero: {
-    marginBottom: 28
+  currencySymbol: { marginRight: 12, fontSize: 25, fontWeight: "700", color: "#56667D" },
+  inputDivider: { marginRight: 12, height: 32, width: 1, backgroundColor: "#DCE8F5" },
+  budgetInput: { flex: 1, minHeight: 68, color: "#071B46", fontSize: 23, fontWeight: "600" },
+  budgetHint: { marginTop: 12, fontSize: 12, lineHeight: 20, color: "#8794A8" },
+  saveBudgetButton: {
+    marginTop: 20, minHeight: 58, flexDirection: "row", alignItems: "center",
+    justifyContent: "center", borderRadius: 16
   },
-
-  hero2: {
-    marginRight: 16,
-    height: 74,
-    width: 74,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 24,
-    backgroundColor: "#EAF3FF"
+  disabledButton: { backgroundColor: "#7CB3F8" },
+  enabledButton: { backgroundColor: "#1677F2" },
+  savingText: { marginLeft: 12, fontSize: 16, lineHeight: 24, fontWeight: "800", color: "#FFFFFF" },
+  saveButtonText: { marginHorizontal: 12, fontSize: 16, lineHeight: 24, fontWeight: "800", color: "#FFFFFF" },
+  tipCard: {
+    marginTop: 20, flexDirection: "row", alignItems: "flex-start", borderRadius: 22,
+    backgroundColor: "#EAF4FF", padding: 16
   },
-
-  hero3: {
-    flex: 1
+  tipIcon: {
+    marginRight: 12, marginTop: 2, height: 36, width: 36, alignItems: "center",
+    justifyContent: "center", borderRadius: 9999, backgroundColor: "#FFFFFF"
   },
-
-  hero4: {
-    fontSize: 38,
-    fontWeight: "800",
-    lineHeight: 42,
-    color: "#071B46"
-  },
-
-  hero5: {
-    fontSize: 38,
-    fontWeight: "800",
-    lineHeight: 42,
-    color: "#1677F2"
-  },
-
-  hero6: {
-    marginTop: 20,
-    maxWidth: 310,
-    fontSize: 17,
-    lineHeight: 28,
-    color: "#586A84"
-  },
-
-  budgetCard: {
-    borderRadius: 28,
-    borderWidth: 1,
-    borderColor: "#E0EBF6",
-    backgroundColor: "#FFFFFF",
-    padding: 24
-  },
-
-  budgetCard2: {
-    marginBottom: 20,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between"
-  },
-
-  budgetCard3: {
-    marginRight: 12,
-    height: 48,
-    width: 48,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 9999,
-    backgroundColor: "#DDEEFF"
-  },
-
-  budgetCard4: {
-    fontSize: 27,
-    fontWeight: "800",
-    color: "#12305D"
-  },
-
-  budgetCard5: {
-    fontSize: 22,
-    fontWeight: "800",
-    color: "#071B46"
-  },
-
-  budgetCard6: {
-    marginTop: 2,
-    fontSize: 12,
-    lineHeight: 16,
-    color: "#718096"
-  },
-
-  budgetCard7: {
-    minHeight: 72,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: "#D7E5F4",
-    backgroundColor: "#F8FBFF"
-  },
-
-  budgetCard8: {
-    marginTop: 8,
-    fontSize: 12,
-    lineHeight: 16,
-    color: "#718096"
-  },
-
-  budgetCard9: {
-    flexDirection: "row",
-    alignItems: "center",
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: "#D7E5F4",
-    backgroundColor: "#F8FBFF",
-    paddingHorizontal: 16
-  },
-
-  budgetCard10: {
-    marginRight: 12,
-    fontSize: 25,
-    fontWeight: "700",
-    color: "#56667D"
-  },
-
-  budgetCard11: {
-    marginRight: 12,
-    height: 32,
-    width: 1,
-    backgroundColor: "#DCE8F5"
-  },
-
-  budgetCard12: {
-    marginTop: 12,
-    fontSize: 12,
-    lineHeight: 20,
-    color: "#8794A8"
-  },
-
-  budgetCardState: {
-    backgroundColor: "#7CB3F8"
-  },
-
-  budgetCardState2: {
-    backgroundColor: "#1677F2"
-  },
-
-  budgetCard13: {
-    marginTop: 20,
-    minHeight: 58,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 16
-  },
-
-  budgetCard14: {
-    marginLeft: 12,
-    fontSize: 16,
-    lineHeight: 24,
-    fontWeight: "800",
-    color: "#FFFFFF"
-  },
-
-  budgetCard15: {
-    marginHorizontal: 12,
-    fontSize: 16,
-    lineHeight: 24,
-    fontWeight: "800",
-    color: "#FFFFFF"
-  },
-
-  tip: {
-    marginTop: 20,
-    flexDirection: "row",
-    alignItems: "flex-start",
-    borderRadius: 22,
-    backgroundColor: "#EAF4FF",
-    padding: 16
-  },
-
-  tip2: {
-    marginRight: 12,
-    marginTop: 2,
-    height: 36,
-    width: 36,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 9999,
-    backgroundColor: "#FFFFFF"
-  },
-
-  tip3: {
-    fontWeight: "700",
-    color: "#17335F"
-  },
-
-  tip4: {
-    marginTop: 4,
-    fontSize: 14,
-    lineHeight: 20,
-    color: "#66758D"
-  },
-
-  layout: {
-    flex: 1,
-    backgroundColor: "#F4F9FF"
-  },
-
-  scrollContent: {
-    flexGrow: 1,
-    paddingHorizontal: 20,
-    paddingTop: 20,
-    paddingBottom: 40
-  },
-
-  layout2: {
-    flex: 1,
-    minHeight: 68,
-    color: "#071B46",
-    fontSize: 23,
-    fontWeight: "600"
-  },
-
+  tipTitle: { fontWeight: "700", color: "#17335F" },
+  tipText: { marginTop: 4, fontSize: 14, lineHeight: 20, color: "#66758D" },
 });

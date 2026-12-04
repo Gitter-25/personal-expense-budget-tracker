@@ -164,7 +164,7 @@ export default function HomeScreen() {
     >
       <Background screen="Home" />
       <ScrollView
-        style={styles.pesotrackBranding3}
+        style={styles.flexContainer}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
         refreshControl={
@@ -196,95 +196,95 @@ export default function HomeScreen() {
         </View>
 
         {/* PesoTrack branding */}
-        <View style={styles.pesotrackBranding}>
-          <View style={styles.pesotrackBranding2}>
+        <View style={styles.brandRow}>
+          <View style={styles.brandIcon}>
             <Ionicons name="wallet" size={38} color="#FFFFFF" />
           </View>
-          <View style={styles.pesotrackBranding3}>
-            <View style={styles.pesotrackBranding4}>
-              <Text style={styles.pesotrackBranding5}>
+          <View style={styles.flexContainer}>
+            <View style={styles.brandTitleRow}>
+              <Text style={styles.pesoText}>
                 Peso
               </Text>
-              <Text style={styles.pesotrackBranding6}>
+              <Text style={styles.trackText}>
                 Track
               </Text>
             </View>
-            <Text style={styles.pesotrackBranding7}>
+            <Text style={styles.brandSubtitle}>
               Manage your personal expenses
             </Text>
           </View>
         </View>
         {/* Budget Summary */}
-        <View style={styles.budgetSummary_screen}>
+        <View style={styles.budgetCard}>
           <View
             pointerEvents="none"
-            style={styles.budgetSummary_screen2}
+            style={styles.purpleCircle}
           />
           <View
             pointerEvents="none"
-            style={styles.budgetSummary_screen3}
+            style={styles.blueCircle}
           />
-          <View style={styles.budgetSummary_screen4}>
-            <View style={styles.budgetSummary_screen5}>
+          <View style={styles.topBarTitleRow}>
+            <View style={styles.budgetIcon}>
               <Ionicons name="wallet-outline" size={29} color="#FFFFFF" />
             </View>
-            <View style={styles.budgetSummary_screen6}>
-              <Text style={styles.budgetSummary_screen7}>
+            <View style={styles.flexContainer}>
+              <Text style={styles.budgetLabel}>
                 Monthly Budget
               </Text>
               <Text
                 numberOfLines={1}
                 adjustsFontSizeToFit
-                style={styles.budgetSummary_screen8}
+                style={styles.budgetAmount}
               >
                 {formatCurrency(monthlyBudget)}
               </Text>
             </View>
           </View>
-          <View style={styles.budgetSummary_screen9}>
-            <View style={styles.budgetSummary_screen10}>
-              <Text style={styles.budgetSummary_screen11}>
+          <View style={styles.progressSection}>
+            <View style={styles.progressHeader}>
+              <Text style={styles.progressLabel}>
                 Budget used
               </Text>
-              <Text style={styles.budgetSummary_screen12}>
+              <Text style={styles.progressPercent}>
                 {budgetProgressPercentage}%
               </Text>
             </View>
-            <View style={styles.budgetSummary_screen13}>
+            <View style={styles.progressTrack}>
               <View
-                style={[styles.budgetSummary_screen14, {
+                style={[styles.progressFill, {
                   width: `${budgetProgress * 100}%`,
                 }]}
               />
             </View>
           </View>
-          <View style={styles.budgetSummary_screen15}>
-            <View style={styles.budgetSummary_screen16}>
-              <View style={styles.budgetSummary_screen17}>
+          <View style={styles.balanceRow}>
+            <View style={styles.balanceItem}>
+              <View style={styles.balanceIcon}>
                 <Ionicons name="card-outline" size={23} color="#FFFFFF" />
               </View>
-              <View style={styles.budgetSummary_screen6}>
-                <Text style={styles.budgetSummary_screen18}>Total Spent</Text>
+              <View style={styles.flexContainer}>
+                <Text style={styles.balanceLabel}>Total Spent</Text>
                 <Text
                   numberOfLines={1}
                   adjustsFontSizeToFit
-                  style={styles.budgetSummary_screen19}
+                  style={styles.spentAmount}
                 >
                   {formatCurrency(monthlySpent)}
                 </Text>
               </View>
             </View>
-            <View style={styles.budgetSummary_screen20} />
-            <View style={styles.budgetSummary_screen16}>
-              <View style={styles.budgetSummary_screen17}>
+            <View style={styles.balanceDivider} />
+            <View style={styles.balanceItem}>
+              <View style={styles.balanceIcon}>
                 <Ionicons name="time-outline" size={23} color="#FFFFFF" />
               </View>
-              <View style={styles.budgetSummary_screen6}>
-                <Text style={styles.budgetSummary_screen18}>Remaining</Text>
+              <View style={styles.flexContainer}>
+                <Text style={styles.balanceLabel}>Remaining</Text>
                 <Text
                   numberOfLines={1}
                   adjustsFontSizeToFit
-                  style={[styles.budgetSummary_screen21, remainingBudget < 0 ? styles.budgetSummary_screenState : styles.budgetSummary_screenState2]}
+                  style={[styles.remainingAmount, remainingBudget < 0 ? styles.overBudgetText : styles.normalBudgetText]}
                 >
                   {formatCurrency(remainingBudget)}
                 </Text>
@@ -294,8 +294,8 @@ export default function HomeScreen() {
         </View>
 
         {/* Recent expenses header */}
-        <View style={styles.recentExpensesHeader}>
-          <Text style={styles.recentExpensesHeader2}>
+        <View style={styles.expenseHeader}>
+          <Text style={styles.expenseHeaderTitle}>
             Recent Expenses
           </Text>
 
@@ -307,7 +307,7 @@ export default function HomeScreen() {
               accessibilityRole="button"
               accessibilityLabel="View all expense statistics"
             >
-              <Text style={styles.recentExpensesHeader3}>
+              <Text style={styles.viewAllText}>
                 View All
               </Text>
               <Ionicons name="chevron-forward" size={17} color="#1677F2" />
@@ -318,33 +318,33 @@ export default function HomeScreen() {
         {/* Recent Expense List */}
         <>
     {loadingExpenses ? (
-          <View style={styles.recentExpenseList_expenseContent}>
+          <View style={styles.expenseLoadingCard}>
             <ActivityIndicator size="small" color="#1677F2" />
-            <Text style={styles.recentExpenseList_expenseContent2}>
+            <Text style={styles.loadingText}>
               Loading expenses...
             </Text>
           </View>
         ) : recentExpenses.length === 0 ? (
-          <View style={styles.recentExpenseList_expenseContent3}>
-            <View style={styles.recentExpenseList_expenseContent4}>
+          <View style={styles.emptyCard}>
+            <View style={styles.emptyIcon}>
               <Ionicons name="receipt-outline" size={30} color="#1677F2" />
             </View>
-            <Text style={styles.recentExpenseList_expenseContent5}>
+            <Text style={styles.emptyTitle}>
               No expenses yet
             </Text>
-            <Text style={styles.recentExpenseList_expenseContent6}>
+            <Text style={styles.emptyMessage}>
               Add your first expense and it will appear here.
             </Text>
             {/* Add expense button */}
             <TouchableOpacity
-              style={styles.recentExpenseList_expenseContent7}
+              style={styles.addExpenseButton}
               onPress={() => navigation.navigate("AddExpense")}
               activeOpacity={0.85}
               accessibilityRole="button"
               accessibilityLabel="Add your first expense"
             >
               <Ionicons name="add" size={19} color="#FFFFFF" />
-              <Text style={styles.recentExpenseList_expenseContent8}>Add Expense</Text>
+              <Text style={styles.addExpenseText}>Add Expense</Text>
             </TouchableOpacity>
           </View>
         ) : (
@@ -352,56 +352,56 @@ export default function HomeScreen() {
             {recentExpenses.map((expense, index) => (
               <View
                 key={expense.id}
-                style={styles.recentExpenseList_expenseContent9}
+                style={styles.expenseCard}
               >
                 <View
-                  style={[styles.recentExpenseList_expenseContent10, index % 2 === 0 ? styles.recentExpenseList_expenseContentState : styles.recentExpenseList_expenseContentState2]}
+                  style={[styles.expenseStripe, index % 2 === 0 ? styles.yellowStripe : styles.purpleStripe]}
                 />
-                <View style={styles.recentExpenseList_expenseContent11}>
-                  <View style={styles.recentExpenseList_expenseContent12}>
-                    <View style={styles.recentExpenseList_expenseContent13}>
-                      <View style={styles.recentExpenseList_expenseContent14}>
+                <View style={styles.expenseBody}>
+                  <View style={styles.expenseRow}>
+                    <View style={styles.expenseDetails}>
+                      <View style={styles.expenseIcon}>
                         <Ionicons name={expense.category?.icon || "wallet-outline"} size={26} color="#B7791F" />
                       </View>
-                      <View style={styles.recentExpenseList_pesotrackBranding3}>
+                      <View style={styles.flexContainer}>
                         <Text
                           numberOfLines={1}
-                          style={styles.recentExpenseList_expenseContent16}
+                          style={styles.categoryName}
                         >
                           {expense.category?.name ?? "Uncategorized"}
                         </Text>
                         <Text
                           numberOfLines={2}
-                          style={styles.recentExpenseList_expenseContent17}
+                          style={styles.expenseDescription}
                         >
                           {expense.description || "No description"}
                         </Text>
-                        <View style={styles.recentExpenseList_expenseContent18}>
+                        <View style={styles.dateRow}>
                           <Ionicons
                             name="calendar-outline"
                             size={15}
                             color="#1677F2"
                           />
-                          <Text style={styles.recentExpenseList_expenseContent19}>
+                          <Text style={styles.expenseDate}>
                             {formatExpenseDate(expense.expense_date)}
                           </Text>
                         </View>
                       </View>
                     </View>
-                    <View style={styles.recentExpenseList_expenseContent20}>
+                    <View style={styles.amountBadge}>
                       <Text
                         numberOfLines={1}
                         adjustsFontSizeToFit
-                        style={styles.recentExpenseList_expenseContent21}
+                        style={styles.expenseAmount}
                       >
                         {formatCurrency(Number(expense.amount))}
                       </Text>
                     </View>
                   </View>
-                  <View style={styles.recentExpenseList_expenseContent22}>
+                  <View style={styles.actionRow}>
                     {/* Edit expense button */}
                     <TouchableOpacity
-                      style={styles.recentExpenseList_expenseContent23}
+                      style={styles.editButton}
                       onPress={() => handleEditExpense(expense)}
                       activeOpacity={0.8}
                       accessibilityRole="button"
@@ -412,13 +412,13 @@ export default function HomeScreen() {
                         size={18}
                         color="#1677F2"
                       />
-                      <Text style={styles.recentExpenseList_expenseContent24}>
+                      <Text style={styles.editButtonText}>
                         Edit
                       </Text>
                     </TouchableOpacity>
                     {/* Delete expense button */}
                     <TouchableOpacity
-                      style={styles.recentExpenseList_expenseContent25}
+                      style={styles.deleteButton}
                       onPress={() => handleDeleteExpense(expense.id)}
                       activeOpacity={0.8}
                       accessibilityRole="button"
@@ -429,7 +429,7 @@ export default function HomeScreen() {
                         size={18}
                         color="#E91E63"
                       />
-                      <Text style={styles.recentExpenseList_expenseContent26}>
+                      <Text style={styles.deleteButtonText}>
                         Delete
                       </Text>
                     </TouchableOpacity>
@@ -447,486 +447,125 @@ export default function HomeScreen() {
 }
 
 // Styles for this UI.
+// Screen styles: compact groups with descriptive names.
 const styles = StyleSheet.create({
-
-  budgetSummary_screen: {
-    overflow: "hidden",
-    borderRadius: 28,
-    backgroundColor: "#1E63E9",
-    paddingHorizontal: 20,
+  layout: { flex: 1, backgroundColor: "#F4F9FF" },
+  flexContainer: { flex: 1 },
+  scrollContent: { paddingHorizontal: 20, paddingTop: 20, paddingBottom: 40 },
+  topBar: { marginBottom: 24, flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  topBarTitleRow: { flexDirection: "row", alignItems: "center" },
+  topBarIcon: {
+    marginRight: 12, height: 48, width: 48, alignItems: "center", justifyContent: "center",
+    borderRadius: 16, backgroundColor: "#1677F2"
+  },
+  topBarTitle: { fontSize: 24, lineHeight: 32, fontWeight: "800", color: "#071B46" },
+  settingsButton: {
+    height: 48, width: 48, alignItems: "center", justifyContent: "center", borderRadius: 9999,
+    borderWidth: 1, borderColor: "#E3EDF8", backgroundColor: "#FFFFFF"
+  },
+  brandRow: { marginBottom: 24, flexDirection: "row", alignItems: "center" },
+  brandIcon: {
+    marginRight: 16, height: 70, width: 70, alignItems: "center", justifyContent: "center",
+    borderRadius: 22, backgroundColor: "#1677F2"
+  },
+  brandTitleRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "baseline" },
+  pesoText: { fontSize: 34, fontWeight: "800", letterSpacing: -0.85, color: "#071B46" },
+  trackText: { fontSize: 34, fontWeight: "800", letterSpacing: -0.85, color: "#1677F2" },
+  brandSubtitle: { marginTop: 4, fontSize: 15, color: "#65758B" },
+  budgetCard: {
+    overflow: "hidden", borderRadius: 28, backgroundColor: "#1E63E9", paddingHorizontal: 20,
     paddingVertical: 24
   },
-
-  budgetSummary_screen2: {
-    position: "absolute",
-    right: -80,
-    top: -80,
-    height: 208,
-    width: 208,
-    borderRadius: 9999,
+  purpleCircle: {
+    position: "absolute", right: -80, top: -80, height: 208, width: 208, borderRadius: 9999,
     backgroundColor: "#6955F5"
   },
-
-  budgetSummary_screen3: {
-    position: "absolute",
-    bottom: -112,
-    left: 40,
-    height: 224,
-    width: 224,
-    borderRadius: 9999,
+  blueCircle: {
+    position: "absolute", bottom: -112, left: 40, height: 224, width: 224, borderRadius: 9999,
     backgroundColor: "#0D83ED"
   },
-
-  budgetSummary_screen4: {
-    flexDirection: "row",
-    alignItems: "center"
+  budgetIcon: {
+    marginRight: 16, height: 56, width: 56, alignItems: "center", justifyContent: "center",
+    borderRadius: 16, backgroundColor: "rgba(255, 255, 255, 0.15)"
   },
-
-  budgetSummary_screen5: {
-    marginRight: 16,
-    height: 56,
-    width: 56,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 16,
-    backgroundColor: "rgba(255, 255, 255, 0.15)"
+  budgetLabel: { fontSize: 15, fontWeight: "500", color: "rgba(255, 255, 255, 0.8)" },
+  budgetAmount: { marginTop: 4, fontSize: 32, fontWeight: "800", color: "#FFFFFF" },
+  progressSection: { marginTop: 24 },
+  progressHeader: { marginBottom: 8, flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  progressLabel: { fontSize: 12, lineHeight: 16, fontWeight: "500", color: "rgba(255, 255, 255, 0.75)" },
+  progressPercent: { fontSize: 12, lineHeight: 16, fontWeight: "700", color: "#FFFFFF" },
+  progressTrack: { height: 12, overflow: "hidden", borderRadius: 9999, backgroundColor: "rgba(255, 255, 255, 0.25)" },
+  progressFill: { height: "100%", borderRadius: 9999, backgroundColor: "#40D8EA" },
+  balanceRow: { marginTop: 24, flexDirection: "row" },
+  balanceItem: { flex: 1, flexDirection: "row", alignItems: "center" },
+  balanceIcon: {
+    marginRight: 12, height: 44, width: 44, alignItems: "center", justifyContent: "center",
+    borderRadius: 9999, backgroundColor: "rgba(255, 255, 255, 0.15)"
   },
-
-  budgetSummary_screen6: {
-    flex: 1
-  },
-
-  budgetSummary_screen7: {
-    fontSize: 15,
-    fontWeight: "500",
-    color: "rgba(255, 255, 255, 0.8)"
-  },
-
-  budgetSummary_screen8: {
-    marginTop: 4,
-    fontSize: 32,
-    fontWeight: "800",
-    color: "#FFFFFF"
-  },
-
-  budgetSummary_screen9: {
-    marginTop: 24
-  },
-
-  budgetSummary_screen10: {
-    marginBottom: 8,
-    flexDirection: "row",
-    alignItems: "center",
+  balanceLabel: { fontSize: 12, lineHeight: 16, color: "rgba(255, 255, 255, 0.7)" },
+  spentAmount: { marginTop: 4, fontSize: 18, lineHeight: 28, fontWeight: "800", color: "#FFFFFF" },
+  balanceDivider: { marginHorizontal: 12, width: 1, backgroundColor: "rgba(255, 255, 255, 0.25)" },
+  remainingAmount: { marginTop: 4, fontSize: 18, lineHeight: 28, fontWeight: "800" },
+  overBudgetText: { color: "#FFD7DF" },
+  normalBudgetText: { color: "#FFFFFF" },
+  expenseHeader: {
+    marginBottom: 16, marginTop: 28, flexDirection: "row", alignItems: "center",
     justifyContent: "space-between"
   },
-
-  budgetSummary_screen11: {
-    fontSize: 12,
-    lineHeight: 16,
-    fontWeight: "500",
-    color: "rgba(255, 255, 255, 0.75)"
+  expenseHeaderTitle: { fontSize: 24, fontWeight: "800", color: "#071B46" },
+  viewAllText: { marginRight: 4, fontSize: 14, lineHeight: 20, fontWeight: "700", color: "#1677F2" },
+  expenseLoadingCard: {
+    alignItems: "center", borderRadius: 24, borderWidth: 1, borderColor: "#E3EDF8",
+    backgroundColor: "#FFFFFF", paddingHorizontal: 20, paddingVertical: 40
   },
-
-  budgetSummary_screen12: {
-    fontSize: 12,
-    lineHeight: 16,
-    fontWeight: "700",
-    color: "#FFFFFF"
+  loadingText: { marginTop: 12, fontSize: 14, lineHeight: 20, color: "#718096" },
+  emptyCard: {
+    alignItems: "center", borderRadius: 24, borderWidth: 1, borderColor: "#E3EDF8",
+    backgroundColor: "#FFFFFF", paddingHorizontal: 24, paddingVertical: 40
   },
-
-  budgetSummary_screen13: {
-    height: 12,
-    overflow: "hidden",
-    borderRadius: 9999,
-    backgroundColor: "rgba(255, 255, 255, 0.25)"
-  },
-
-  budgetSummary_screen14: {
-    height: "100%",
-    borderRadius: 9999,
-    backgroundColor: "#40D8EA"
-  },
-
-  budgetSummary_screen15: {
-    marginTop: 24,
-    flexDirection: "row"
-  },
-
-  budgetSummary_screen16: {
-    flex: 1,
-    flexDirection: "row",
-    alignItems: "center"
-  },
-
-  budgetSummary_screen17: {
-    marginRight: 12,
-    height: 44,
-    width: 44,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 9999,
-    backgroundColor: "rgba(255, 255, 255, 0.15)"
-  },
-
-  budgetSummary_screen18: {
-    fontSize: 12,
-    lineHeight: 16,
-    color: "rgba(255, 255, 255, 0.7)"
-  },
-
-  budgetSummary_screen19: {
-    marginTop: 4,
-    fontSize: 18,
-    lineHeight: 28,
-    fontWeight: "800",
-    color: "#FFFFFF"
-  },
-
-  budgetSummary_screen20: {
-    marginHorizontal: 12,
-    width: 1,
-    backgroundColor: "rgba(255, 255, 255, 0.25)"
-  },
-
-  budgetSummary_screenState: {
-    color: "#FFD7DF"
-  },
-
-  budgetSummary_screenState2: {
-    color: "#FFFFFF"
-  },
-
-  budgetSummary_screen21: {
-    marginTop: 4,
-    fontSize: 18,
-    lineHeight: 28,
-    fontWeight: "800"
-  },
-
-  recentExpenseList_pesotrackBranding3: {
-    flex: 1
-  },
-
-  recentExpenseList_expenseContent: {
-    alignItems: "center",
-    borderRadius: 24,
-    borderWidth: 1,
-    borderColor: "#E3EDF8",
-    backgroundColor: "#FFFFFF",
-    paddingHorizontal: 20,
-    paddingVertical: 40
-  },
-
-  recentExpenseList_expenseContent2: {
-    marginTop: 12,
-    fontSize: 14,
-    lineHeight: 20,
-    color: "#718096"
-  },
-
-  recentExpenseList_expenseContent3: {
-    alignItems: "center",
-    borderRadius: 24,
-    borderWidth: 1,
-    borderColor: "#E3EDF8",
-    backgroundColor: "#FFFFFF",
-    paddingHorizontal: 24,
-    paddingVertical: 40
-  },
-
-  recentExpenseList_expenseContent4: {
-    height: 64,
-    width: 64,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 9999,
+  emptyIcon: {
+    height: 64, width: 64, alignItems: "center", justifyContent: "center", borderRadius: 9999,
     backgroundColor: "#EAF3FF"
   },
-
-  recentExpenseList_expenseContent5: {
-    marginTop: 16,
-    fontSize: 18,
-    lineHeight: 28,
-    fontWeight: "800",
-    color: "#071B46"
+  emptyTitle: { marginTop: 16, fontSize: 18, lineHeight: 28, fontWeight: "800", color: "#071B46" },
+  emptyMessage: { marginTop: 8, textAlign: "center", fontSize: 14, lineHeight: 20, color: "#7A879A" },
+  addExpenseButton: {
+    marginTop: 20, flexDirection: "row", alignItems: "center", borderRadius: 16,
+    backgroundColor: "#1677F2", paddingHorizontal: 20, paddingVertical: 12
   },
-
-  recentExpenseList_expenseContent6: {
-    marginTop: 8,
-    textAlign: "center",
-    fontSize: 14,
-    lineHeight: 20,
-    color: "#7A879A"
-  },
-
-  recentExpenseList_expenseContent7: {
-    marginTop: 20,
-    flexDirection: "row",
-    alignItems: "center",
-    borderRadius: 16,
-    backgroundColor: "#1677F2",
-    paddingHorizontal: 20,
-    paddingVertical: 12
-  },
-
-  recentExpenseList_expenseContent8: {
-    marginLeft: 8,
-    fontWeight: "700",
-    color: "#FFFFFF"
-  },
-
-  recentExpenseList_expenseContent9: {
-    marginBottom: 16,
-    overflow: "hidden",
-    borderRadius: 24,
-    borderWidth: 1,
-    borderColor: "#E3EDF8",
+  addExpenseText: { marginLeft: 8, fontWeight: "700", color: "#FFFFFF" },
+  expenseCard: {
+    marginBottom: 16, overflow: "hidden", borderRadius: 24, borderWidth: 1, borderColor: "#E3EDF8",
     backgroundColor: "#FFFFFF"
   },
-
-  recentExpenseList_expenseContentState: {
-    backgroundColor: "#FFC85A"
+  expenseStripe: { position: "absolute", bottom: 0, left: 0, top: 0, width: 6 },
+  yellowStripe: { backgroundColor: "#FFC85A" },
+  purpleStripe: { backgroundColor: "#8566F6" },
+  expenseBody: { padding: 20 },
+  expenseRow: { flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between" },
+  expenseDetails: { marginRight: 12, flex: 1, flexDirection: "row" },
+  expenseIcon: {
+    marginRight: 12, height: 56, width: 56, alignItems: "center", justifyContent: "center",
+    borderRadius: 9999, backgroundColor: "#FFF6D9"
   },
-
-  recentExpenseList_expenseContentState2: {
-    backgroundColor: "#8566F6"
-  },
-
-  recentExpenseList_expenseContent10: {
-    position: "absolute",
-    bottom: 0,
-    left: 0,
-    top: 0,
-    width: 6
-  },
-
-  recentExpenseList_expenseContent11: {
-    padding: 20
-  },
-
-  recentExpenseList_expenseContent12: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    justifyContent: "space-between"
-  },
-
-  recentExpenseList_expenseContent13: {
-    marginRight: 12,
-    flex: 1,
-    flexDirection: "row"
-  },
-
-  recentExpenseList_expenseContent14: {
-    marginRight: 12,
-    height: 56,
-    width: 56,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 9999,
-    backgroundColor: "#FFF6D9"
-  },
-
-  recentExpenseList_expenseContent15: {
-    fontSize: 24,
-    lineHeight: 32
-  },
-
-  recentExpenseList_expenseContent16: {
-    fontSize: 17,
-    fontWeight: "800",
-    color: "#071B46"
-  },
-
-  recentExpenseList_expenseContent17: {
-    marginTop: 4,
-    fontSize: 14,
-    lineHeight: 20,
-    color: "#6F7E92"
-  },
-
-  recentExpenseList_expenseContent18: {
-    marginTop: 8,
-    flexDirection: "row",
-    alignItems: "center"
-  },
-
-  recentExpenseList_expenseContent19: {
-    marginLeft: 6,
-    fontSize: 12,
-    lineHeight: 16,
-    color: "#75859A"
-  },
-
-  recentExpenseList_expenseContent20: {
-    maxWidth: "38%",
-    borderRadius: 9999,
-    backgroundColor: "#FCE8F0",
-    paddingHorizontal: 12,
+  categoryName: { fontSize: 17, fontWeight: "800", color: "#071B46" },
+  expenseDescription: { marginTop: 4, fontSize: 14, lineHeight: 20, color: "#6F7E92" },
+  dateRow: { marginTop: 8, flexDirection: "row", alignItems: "center" },
+  expenseDate: { marginLeft: 6, fontSize: 12, lineHeight: 16, color: "#75859A" },
+  amountBadge: {
+    maxWidth: "38%", borderRadius: 9999, backgroundColor: "#FCE8F0", paddingHorizontal: 12,
     paddingVertical: 8
   },
-
-  recentExpenseList_expenseContent21: {
-    fontWeight: "800",
-    color: "#9B174C"
+  expenseAmount: { fontWeight: "800", color: "#9B174C" },
+  actionRow: { marginTop: 16, flexDirection: "row" },
+  editButton: {
+    marginRight: 12, flexDirection: "row", alignItems: "center", borderRadius: 12,
+    backgroundColor: "#EAF4FF", paddingHorizontal: 16, paddingVertical: 10
   },
-
-  recentExpenseList_expenseContent22: {
-    marginTop: 16,
-    flexDirection: "row"
+  editButtonText: { marginLeft: 8, fontSize: 14, lineHeight: 20, fontWeight: "700", color: "#1677F2" },
+  deleteButton: {
+    flexDirection: "row", alignItems: "center", borderRadius: 12, backgroundColor: "#FDE9F0",
+    paddingHorizontal: 16, paddingVertical: 10
   },
-
-  recentExpenseList_expenseContent23: {
-    marginRight: 12,
-    flexDirection: "row",
-    alignItems: "center",
-    borderRadius: 12,
-    backgroundColor: "#EAF4FF",
-    paddingHorizontal: 16,
-    paddingVertical: 10
-  },
-
-  recentExpenseList_expenseContent24: {
-    marginLeft: 8,
-    fontSize: 14,
-    lineHeight: 20,
-    fontWeight: "700",
-    color: "#1677F2"
-  },
-
-  recentExpenseList_expenseContent25: {
-    flexDirection: "row",
-    alignItems: "center",
-    borderRadius: 12,
-    backgroundColor: "#FDE9F0",
-    paddingHorizontal: 16,
-    paddingVertical: 10
-  },
-
-  recentExpenseList_expenseContent26: {
-    marginLeft: 8,
-    fontSize: 14,
-    lineHeight: 20,
-    fontWeight: "700",
-    color: "#E91E63"
-  },
-
-  topBar: {
-    marginBottom: 24,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between"
-  },
-
-  topBarTitleRow: {
-    flexDirection: "row",
-    alignItems: "center"
-  },
-
-  topBarIcon: {
-    marginRight: 12,
-    height: 48,
-    width: 48,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 16,
-    backgroundColor: "#1677F2"
-  },
-
-  topBarTitle: {
-    fontSize: 24,
-    lineHeight: 32,
-    fontWeight: "800",
-    color: "#071B46"
-  },
-
-  settingsButton: {
-    height: 48,
-    width: 48,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 9999,
-    borderWidth: 1,
-    borderColor: "#E3EDF8",
-    backgroundColor: "#FFFFFF"
-  },
-
-  pesotrackBranding: {
-    marginBottom: 24,
-    flexDirection: "row",
-    alignItems: "center"
-  },
-
-  pesotrackBranding2: {
-    marginRight: 16,
-    height: 70,
-    width: 70,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 22,
-    backgroundColor: "#1677F2"
-  },
-
-  pesotrackBranding3: {
-    flex: 1
-  },
-
-  pesotrackBranding4: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "baseline"
-  },
-
-  pesotrackBranding5: {
-    fontSize: 34,
-    fontWeight: "800",
-    letterSpacing: -0.85,
-    color: "#071B46"
-  },
-
-  pesotrackBranding6: {
-    fontSize: 34,
-    fontWeight: "800",
-    letterSpacing: -0.85,
-    color: "#1677F2"
-  },
-
-  pesotrackBranding7: {
-    marginTop: 4,
-    fontSize: 15,
-    color: "#65758B"
-  },
-
-  recentExpensesHeader: {
-    marginBottom: 16,
-    marginTop: 28,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between"
-  },
-
-  recentExpensesHeader2: {
-    fontSize: 24,
-    fontWeight: "800",
-    color: "#071B46"
-  },
-
-  recentExpensesHeader3: {
-    marginRight: 4,
-    fontSize: 14,
-    lineHeight: 20,
-    fontWeight: "700",
-    color: "#1677F2"
-  },
-
-  layout: {
-    flex: 1,
-    backgroundColor: "#F4F9FF"
-  },
-
-  scrollContent: {
-    paddingHorizontal: 20,
-    paddingTop: 20,
-    paddingBottom: 40
-  },
-
+  deleteButtonText: { marginLeft: 8, fontSize: 14, lineHeight: 20, fontWeight: "700", color: "#E91E63" },
 });

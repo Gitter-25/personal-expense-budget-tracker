@@ -1,11 +1,22 @@
-import ExpenseDescriptionField from "../components/ExpenseDescriptionField";
-import ExpenseCategorySelector from "../components/ExpenseCategorySelector";
-import ExpenseAmountField from "../components/ExpenseAmountField";
-import Background from "../components/Background";
 import { Ionicons } from "@expo/vector-icons";
-import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View, Alert, Keyboard, StyleSheet } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { useEffect, useState } from "react";
+import {
+  ActivityIndicator,
+  Alert,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import Background from "../components/Background";
+import ExpenseAmountField from "../components/ExpenseAmountField";
+import ExpenseCategorySelector from "../components/ExpenseCategorySelector";
+import ExpenseDescriptionField from "../components/ExpenseDescriptionField";
 import { useAuth } from "../context/AuthContext";
 import { addExpense } from "../storage/expenseStorage";
 import { getCategoryOptions } from "../utils/finance";
@@ -99,7 +110,12 @@ export default function AddExpenseScreen() {
     try {
       setSaving(true);
 
-      await addExpense(user.id, { amount: numericAmount, category: categoryId, description: description.trim(), date: getLocalDate() });
+      await addExpense(user.id, {
+        amount: numericAmount,
+        category: categoryId,
+        description: description.trim(),
+        date: getLocalDate(),
+      });
 
       setAmount("");
       setDescription("");
@@ -121,10 +137,7 @@ export default function AddExpenseScreen() {
     }
   }
   return (
-    <SafeAreaView
-      style={styles.layout}
-      edges={["top", "left", "right"]}
-    >
+    <SafeAreaView style={styles.layout} edges={["top", "left", "right"]}>
       <Background screen="AddExpense" />
       <KeyboardAvoidingView
         style={styles.flexContainer}
@@ -142,25 +155,41 @@ export default function AddExpenseScreen() {
               <Ionicons name="add" size={28} color="#FFFFFF" />
             </View>
             <View>
-              <Text style={styles.headerTitle}>
-                Add Expense
-              </Text>
-              <Text style={styles.headerSubtitle}>
-                Record your spending
-              </Text>
+              <Text style={styles.headerTitle}>Add Expense</Text>
+              <Text style={styles.headerSubtitle}>Record your spending</Text>
             </View>
           </View>
 
           {/* Amount input field */}
-          <ExpenseAmountField amount={amount} handleAmountChange={handleAmountChange} saving={saving} />
-        {/* Category selection buttons */}
-        <ExpenseCategorySelector loadCategories={loadCategories} categories={categories} categoryId={categoryId} setCategoryId={setCategoryId} saving={saving} loadingCategories={loadingCategories} />
-        {/* Optional expense description field */}
-        <ExpenseDescriptionField description={description} setDescription={setDescription} saving={saving} />
-        {/* Save */}
+          <ExpenseAmountField
+            amount={amount}
+            handleAmountChange={handleAmountChange}
+            saving={saving}
+          />
+          {/* Category selection buttons */}
+          <ExpenseCategorySelector
+            loadCategories={loadCategories}
+            categories={categories}
+            categoryId={categoryId}
+            setCategoryId={setCategoryId}
+            saving={saving}
+            loadingCategories={loadingCategories}
+          />
+          {/* Optional expense description field */}
+          <ExpenseDescriptionField
+            description={description}
+            setDescription={setDescription}
+            saving={saving}
+          />
+          {/* Save */}
           {/* Save or navigation button */}
           <TouchableOpacity
-            style={[styles.saveButton, saving || loadingCategories ? styles.disabledButton : styles.enabledButton]}
+            style={[
+              styles.saveButton,
+              saving || loadingCategories
+                ? styles.disabledButton
+                : styles.enabledButton,
+            ]}
             onPress={handleSaveExpense}
             disabled={saving || loadingCategories}
             activeOpacity={0.85}
@@ -170,16 +199,12 @@ export default function AddExpenseScreen() {
             {saving ? (
               <>
                 <ActivityIndicator size="small" color="#FFFFFF" />
-                <Text style={styles.savingText}>
-                  Saving...
-                </Text>
+                <Text style={styles.savingText}>Saving...</Text>
               </>
             ) : (
               <>
                 <Ionicons name="add-circle-outline" size={22} color="#FFFFFF" />
-                <Text style={styles.saveButtonText}>
-                  Save Expense
-                </Text>
+                <Text style={styles.saveButtonText}>Save Expense</Text>
                 <Ionicons name="arrow-forward" size={22} color="#FFFFFF" />
               </>
             )}
@@ -216,26 +241,61 @@ const styles = StyleSheet.create({
   scrollContent: { paddingHorizontal: 20, paddingTop: 20, paddingBottom: 40 },
   header: { marginBottom: 24, flexDirection: "row", alignItems: "center" },
   headerIcon: {
-    marginRight: 12, height: 48, width: 48, alignItems: "center", justifyContent: "center",
-    borderRadius: 16, backgroundColor: "#1677F2"
+    marginRight: 12,
+    height: 48,
+    width: 48,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 16,
+    backgroundColor: "#1677F2",
   },
   headerTitle: { fontSize: 25, fontWeight: "800", color: "#071B46" },
-  headerSubtitle: { marginTop: 2, fontSize: 14, lineHeight: 20, color: "#66758D" },
+  headerSubtitle: {
+    marginTop: 2,
+    fontSize: 14,
+    lineHeight: 20,
+    color: "#66758D",
+  },
   saveButton: {
-    marginTop: 28, minHeight: 56, flexDirection: "row", alignItems: "center",
-    justifyContent: "center", borderRadius: 16
+    marginTop: 28,
+    minHeight: 56,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 16,
   },
   disabledButton: { backgroundColor: "#7CB3F8" },
   enabledButton: { backgroundColor: "#1677F2" },
-  savingText: { marginLeft: 12, fontSize: 16, lineHeight: 24, fontWeight: "800", color: "#FFFFFF" },
-  saveButtonText: { marginHorizontal: 12, fontSize: 16, lineHeight: 24, fontWeight: "800", color: "#FFFFFF" },
+  savingText: {
+    marginLeft: 12,
+    fontSize: 16,
+    lineHeight: 24,
+    fontWeight: "800",
+    color: "#FFFFFF",
+  },
+  saveButtonText: {
+    marginHorizontal: 12,
+    fontSize: 16,
+    lineHeight: 24,
+    fontWeight: "800",
+    color: "#FFFFFF",
+  },
   tip: {
-    marginTop: 20, flexDirection: "row", alignItems: "flex-start", borderRadius: 22,
-    backgroundColor: "#EAF4FF", padding: 16
+    marginTop: 20,
+    flexDirection: "row",
+    alignItems: "flex-start",
+    borderRadius: 22,
+    backgroundColor: "#EAF4FF",
+    padding: 16,
   },
   tipIcon: {
-    marginRight: 12, height: 36, width: 36, alignItems: "center", justifyContent: "center",
-    borderRadius: 9999, backgroundColor: "#FFFFFF"
+    marginRight: 12,
+    height: 36,
+    width: 36,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 9999,
+    backgroundColor: "#FFFFFF",
   },
   tipTitle: { fontWeight: "700", color: "#17335F" },
   tipText: { marginTop: 4, fontSize: 14, lineHeight: 20, color: "#66758D" },

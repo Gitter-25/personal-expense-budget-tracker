@@ -1,12 +1,23 @@
-import ExpenseDescriptionField from "../components/ExpenseDescriptionField";
-import ExpenseCategorySelector from "../components/ExpenseCategorySelector";
-import ExpenseAmountField from "../components/ExpenseAmountField";
-import Background from "../components/Background";
 import { Ionicons } from "@expo/vector-icons";
-import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View, Alert, Keyboard, StyleSheet } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation, useRoute } from "@react-navigation/native";
 import { useEffect, useMemo, useState } from "react";
+import {
+  ActivityIndicator,
+  Alert,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import Background from "../components/Background";
+import ExpenseAmountField from "../components/ExpenseAmountField";
+import ExpenseCategorySelector from "../components/ExpenseCategorySelector";
+import ExpenseDescriptionField from "../components/ExpenseDescriptionField";
 import { useAuth } from "../context/AuthContext";
 import { getExpenseById, updateExpense } from "../storage/expenseStorage";
 import { getCategoryOptions, toScreenExpense } from "../utils/finance";
@@ -26,8 +37,7 @@ export default function EditExpenseScreen() {
   const [categoryId, setCategoryId] = useState("");
   // State: stores categories for this screen.
   const [categories, setCategories] = useState([]);
-  const [originalExpense, setOriginalExpense] =
-    useState(null);
+  const [originalExpense, setOriginalExpense] = useState(null);
 
   // State: stores loading for this screen.
   const [loading, setLoading] = useState(true);
@@ -53,7 +63,10 @@ export default function EditExpenseScreen() {
       try {
         setLoading(true);
 
-        const [record, categoryData] = await Promise.all([getExpenseById(user.id, id), getCategoryOptions(user.id)]);
+        const [record, categoryData] = await Promise.all([
+          getExpenseById(user.id, id),
+          getCategoryOptions(user.id),
+        ]);
         const expense = record ? toScreenExpense(record) : null;
 
         if (!expense) {
@@ -90,7 +103,7 @@ export default function EditExpenseScreen() {
       } finally {
         setLoading(false);
       }
-    };
+    }
 
     loadExpense();
   }, [id]);
@@ -102,7 +115,7 @@ export default function EditExpenseScreen() {
     if (/^\d*\.?\d{0,2}$/.test(cleanedValue)) {
       setAmount(cleanedValue);
     }
-  }
+  };
 
   // Checks whether the form differs from the original record.
   const hasChanges = useMemo(() => {
@@ -158,7 +171,11 @@ export default function EditExpenseScreen() {
     try {
       setSaving(true);
 
-      await updateExpense(user.id, id, { amount: numericAmount, description: description.trim(), category: categoryId });
+      await updateExpense(user.id, id, {
+        amount: numericAmount,
+        description: description.trim(),
+        category: categoryId,
+      });
 
       Alert.alert(
         "Expense updated",
@@ -189,9 +206,7 @@ export default function EditExpenseScreen() {
       >
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="small" color="#1677F2" />
-          <Text style={styles.loadingText}>
-            Loading expense...
-          </Text>
+          <Text style={styles.loadingText}>Loading expense...</Text>
         </View>
       </SafeAreaView>
     );
@@ -227,9 +242,7 @@ export default function EditExpenseScreen() {
               <Ionicons name="arrow-back" size={24} color="#1677F2" />
             </TouchableOpacity>
             <View style={styles.flexContainer}>
-              <Text style={styles.headerTitle}>
-                Edit Expense
-              </Text>
+              <Text style={styles.headerTitle}>Edit Expense</Text>
               <Text style={styles.headerSubtitle}>
                 Update your expense details
               </Text>
@@ -237,21 +250,40 @@ export default function EditExpenseScreen() {
           </View>
 
           {/* Amount input field */}
-          <ExpenseAmountField editing amount={amount} handleAmountChange={handleAmountChange} saving={saving} />
-        {/* Category selection buttons */}
-        <ExpenseCategorySelector editing categories={categories} categoryId={categoryId} setCategoryId={setCategoryId} saving={saving} />
-        {/* Optional expense description field */}
-        <ExpenseDescriptionField editing description={description} setDescription={setDescription} saving={saving} />
-        {/* Save */}
+          <ExpenseAmountField
+            editing
+            amount={amount}
+            handleAmountChange={handleAmountChange}
+            saving={saving}
+          />
+          {/* Category selection buttons */}
+          <ExpenseCategorySelector
+            editing
+            categories={categories}
+            categoryId={categoryId}
+            setCategoryId={setCategoryId}
+            saving={saving}
+          />
+          {/* Optional expense description field */}
+          <ExpenseDescriptionField
+            editing
+            description={description}
+            setDescription={setDescription}
+            saving={saving}
+          />
+          {/* Save */}
           {/* Save or navigation button */}
           <TouchableOpacity
             disabled={saving || !hasChanges}
             onPress={handleSave}
-            style={[styles.saveButton, saving
+            style={[
+              styles.saveButton,
+              saving
                 ? styles.savingButton
                 : hasChanges
                   ? styles.enabledButton
-                  : styles.disabledButton]}
+                  : styles.disabledButton,
+            ]}
             activeOpacity={0.85}
             accessibilityRole="button"
             accessibilityLabel="Save expense changes"
@@ -262,9 +294,7 @@ export default function EditExpenseScreen() {
             {saving ? (
               <>
                 <ActivityIndicator size="small" color="#FFFFFF" />
-                <Text style={styles.savingText}>
-                  Saving...
-                </Text>
+                <Text style={styles.savingText}>Saving...</Text>
               </>
             ) : (
               <>
@@ -296,23 +326,56 @@ export default function EditExpenseScreen() {
 const styles = StyleSheet.create({
   layout: { flex: 1, backgroundColor: "#F4F9FF" },
   loadingContainer: { flex: 1, alignItems: "center", justifyContent: "center" },
-  loadingText: { marginTop: 12, fontSize: 14, lineHeight: 20, color: "#718096" },
+  loadingText: {
+    marginTop: 12,
+    fontSize: 14,
+    lineHeight: 20,
+    color: "#718096",
+  },
   flexContainer: { flex: 1 },
   scrollContent: { paddingHorizontal: 20, paddingTop: 20, paddingBottom: 32 },
   header: { marginBottom: 24, flexDirection: "row", alignItems: "center" },
   backButton: {
-    marginRight: 12, height: 48, width: 48, alignItems: "center", justifyContent: "center",
-    borderRadius: 16, borderWidth: 1, borderColor: "#E3EDF8", backgroundColor: "#FFFFFF"
+    marginRight: 12,
+    height: 48,
+    width: 48,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: "#E3EDF8",
+    backgroundColor: "#FFFFFF",
   },
   headerTitle: { fontSize: 25, fontWeight: "800", color: "#071B46" },
-  headerSubtitle: { marginTop: 2, fontSize: 14, lineHeight: 20, color: "#66758D" },
+  headerSubtitle: {
+    marginTop: 2,
+    fontSize: 14,
+    lineHeight: 20,
+    color: "#66758D",
+  },
   saveButton: {
-    marginTop: 20, minHeight: 56, flexDirection: "row", alignItems: "center",
-    justifyContent: "center", borderRadius: 16
+    marginTop: 20,
+    minHeight: 56,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 16,
   },
   savingButton: { backgroundColor: "#7CB3F8" },
   enabledButton: { backgroundColor: "#1677F2" },
   disabledButton: { backgroundColor: "#B7D3F7" },
-  savingText: { marginLeft: 12, fontSize: 16, lineHeight: 24, fontWeight: "800", color: "#FFFFFF" },
-  saveButtonText: { marginHorizontal: 12, fontSize: 16, lineHeight: 24, fontWeight: "800", color: "#FFFFFF" },
+  savingText: {
+    marginLeft: 12,
+    fontSize: 16,
+    lineHeight: 24,
+    fontWeight: "800",
+    color: "#FFFFFF",
+  },
+  saveButtonText: {
+    marginHorizontal: 12,
+    fontSize: 16,
+    lineHeight: 24,
+    fontWeight: "800",
+    color: "#FFFFFF",
+  },
 });

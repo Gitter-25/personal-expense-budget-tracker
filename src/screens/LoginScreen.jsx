@@ -1,11 +1,20 @@
-import InputField from "../components/InputField";
-import Button from "../components/Button";
-import Background from "../components/Background";
 import { Ionicons } from "@expo/vector-icons";
-import { KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View, Alert, StyleSheet } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { useState } from "react";
+import {
+  Alert,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import Background from "../components/Background";
+import Button from "../components/Button";
+import InputField from "../components/InputField";
 import { useAuth } from "../context/AuthContext";
 
 // Displays the local account login form.
@@ -35,7 +44,7 @@ export default function LoginScreen() {
       );
       return;
     }
-
+    // start the authentication process
     try {
       setLoading(true);
 
@@ -77,12 +86,8 @@ export default function LoginScreen() {
               </View>
               <View style={styles.flexContainer}>
                 <View style={styles.brandTitleRow}>
-                  <Text style={styles.pesoText}>
-                    Peso
-                  </Text>
-                  <Text style={styles.trackText}>
-                    Track
-                  </Text>
+                  <Text style={styles.pesoText}>Peso</Text>
+                  <Text style={styles.trackText}>Track</Text>
                 </View>
                 <Text style={styles.brandSubtitle}>
                   Plan today. Build tomorrow.
@@ -94,26 +99,57 @@ export default function LoginScreen() {
           {/* Login card */}
           <View style={styles.loginCard}>
             <View style={styles.cardHeader}>
-              <Text style={styles.cardTitle}>
-                Welcome back
-              </Text>
+              <Text style={styles.cardTitle}>Welcome back</Text>
               <Text style={styles.cardSubtitle}>
                 Log in to manage your expenses and stay on track.
               </Text>
             </View>
 
             {/* Email input field */}
-            <InputField label="Email" icon="mail-outline" placeholder="Enter your email" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" textContentType="emailAddress" value={email} onChangeText={setEmail} editable={!loading} returnKeyType="next" accessibilityLabel="Email address" />
+            <InputField
+              label="Email"
+              icon="mail-outline"
+              placeholder="Enter your email"
+              keyboardType="email-address"
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoComplete="email"
+              textContentType="emailAddress"
+              value={email}
+              onChangeText={setEmail}
+              editable={!loading}
+              returnKeyType="next"
+              accessibilityLabel="Email address"
+            />
             {/* Password input field */}
-            <InputField label="Password" icon="lock-closed-outline" visible={showPassword} onToggle={() => setShowPassword(v => !v)} bottom={28} placeholder="Enter your password" autoCapitalize="none" autoCorrect={false} autoComplete="password" textContentType="password" value={password} onChangeText={setPassword} editable={!loading} returnKeyType="done" onSubmitEditing={handleLogin} />
+            <InputField
+              label="Password"
+              icon="lock-closed-outline"
+              visible={showPassword}
+              onToggle={() => setShowPassword((v) => !v)}
+              bottom={28}
+              placeholder="Enter your password"
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoComplete="password"
+              textContentType="password"
+              value={password}
+              onChangeText={setPassword}
+              editable={!loading}
+              returnKeyType="done"
+              onSubmitEditing={handleLogin}
+            />
             {/* Login button */}
-            <Button title="Login" busyTitle="Logging in..." loading={loading} onPress={handleLogin} />
+            <Button
+              title="Login"
+              busyTitle="Logging in..."
+              loading={loading}
+              onPress={handleLogin}
+            />
 
             {/* Signup */}
             <View style={styles.signupRow}>
-              <Text style={styles.signupPrompt}>
-                Don't have an account?{" "}
-              </Text>
+              <Text style={styles.signupPrompt}>Don't have an account? </Text>
               {/* Create account link */}
               <TouchableOpacity
                 onPress={() => navigation.navigate("Signup")}
@@ -121,9 +157,7 @@ export default function LoginScreen() {
                 accessibilityRole="button"
                 accessibilityLabel="Create a new account"
               >
-                <Text style={styles.signupLink}>
-                  Sign Up
-                </Text>
+                <Text style={styles.signupLink}>Sign Up</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -145,30 +179,77 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   layout: { flex: 1, backgroundColor: "#F4F9FF" },
   flexContainer: { flex: 1 },
-  scrollContent: { flexGrow: 1, justifyContent: "center", paddingHorizontal: 24, paddingVertical: 40 },
+  scrollContent: {
+    flexGrow: 1,
+    justifyContent: "center",
+    paddingHorizontal: 24,
+    paddingVertical: 40,
+  },
   brandRow: { marginBottom: 24 },
   brandIconWrapper: { flexDirection: "row", alignItems: "center" },
   brandIcon: {
-    marginRight: 16, height: 68, width: 68, alignItems: "center", justifyContent: "center",
-    borderRadius: 22, backgroundColor: "#1677F2"
+    marginRight: 16,
+    height: 68,
+    width: 68,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 22,
+    backgroundColor: "#1677F2",
   },
-  brandTitleRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "baseline" },
-  pesoText: { fontSize: 36, fontWeight: "800", letterSpacing: -0.85, color: "#071B46" },
-  trackText: { fontSize: 36, fontWeight: "800", letterSpacing: -0.85, color: "#1677F2" },
+  brandTitleRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "baseline",
+  },
+  pesoText: {
+    fontSize: 36,
+    fontWeight: "800",
+    letterSpacing: -0.85,
+    color: "#071B46",
+  },
+  trackText: {
+    fontSize: 36,
+    fontWeight: "800",
+    letterSpacing: -0.85,
+    color: "#1677F2",
+  },
   brandSubtitle: { marginTop: 4, fontSize: 15, color: "#65758B" },
   loginCard: {
-    borderRadius: 28, borderWidth: 1, borderColor: "#E0EBF6", backgroundColor: "#FFFFFF",
-    paddingHorizontal: 24, paddingVertical: 24
+    borderRadius: 28,
+    borderWidth: 1,
+    borderColor: "#E0EBF6",
+    backgroundColor: "#FFFFFF",
+    paddingHorizontal: 24,
+    paddingVertical: 24,
   },
   cardHeader: { marginBottom: 28 },
   cardTitle: { fontSize: 31, fontWeight: "800", color: "#071B46" },
-  cardSubtitle: { marginTop: 8, fontSize: 15, lineHeight: 24, color: "#718096" },
+  cardSubtitle: {
+    marginTop: 8,
+    fontSize: 15,
+    lineHeight: 24,
+    color: "#718096",
+  },
   signupRow: {
-    marginTop: 28, flexDirection: "row", flexWrap: "wrap", alignItems: "center",
-    justifyContent: "center"
+    marginTop: 28,
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    justifyContent: "center",
   },
   signupPrompt: { fontSize: 14, lineHeight: 20, color: "#7A879A" },
-  signupLink: { fontSize: 14, lineHeight: 20, fontWeight: "800", color: "#1677F2" },
+  signupLink: {
+    fontSize: 14,
+    lineHeight: 20,
+    fontWeight: "800",
+    color: "#1677F2",
+  },
   footer: { marginTop: 20, alignItems: "center", paddingBottom: 16 },
-  footerText: { fontSize: 14, lineHeight: 20, fontWeight: "500", fontStyle: "italic", color: "#79A9DB" },
+  footerText: {
+    fontSize: 14,
+    lineHeight: 20,
+    fontWeight: "500",
+    fontStyle: "italic",
+    color: "#79A9DB",
+  },
 });

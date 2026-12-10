@@ -1,12 +1,24 @@
-import Background from "../components/Background";
 import { Ionicons } from "@expo/vector-icons";
-import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View, Alert, Keyboard, StyleSheet } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { formatCurrency } from "../utils/formatCurrency";
-import { useNavigation, useFocusEffect } from "@react-navigation/native";
+import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { useCallback, useMemo, useState } from "react";
+import {
+  ActivityIndicator,
+  Alert,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import Background from "../components/Background";
 import { useAuth } from "../context/AuthContext";
 import { getMonthlyBudget, saveMonthlyBudget } from "../storage/budgetStorage";
+import { formatCurrency } from "../utils/formatCurrency";
 
 // Displays and saves the current monthly budget.
 export default function BudgetScreen() {
@@ -136,10 +148,7 @@ export default function BudgetScreen() {
     }
   }
   return (
-    <SafeAreaView
-      style={styles.layout}
-      edges={["top", "left", "right"]}
-    >
+    <SafeAreaView style={styles.layout} edges={["top", "left", "right"]}>
       <Background screen="Budget" />
       <KeyboardAvoidingView
         style={styles.flexContainer}
@@ -151,16 +160,14 @@ export default function BudgetScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          {/* Top brand row */}
+          {/* Top brand row - header ui */}
           <View style={styles.topBar}>
             <View style={styles.rowCenter}>
               <View style={styles.topBarIcon}>
                 <Ionicons name="wallet" size={25} color="#FFFFFF" />
               </View>
               <View>
-                <Text style={styles.topBarTitle}>
-                  PesoTrack
-                </Text>
+                <Text style={styles.topBarTitle}>PesoTrack</Text>
                 <Text style={styles.topBarSubtitle}>
                   Plan today. Build tomorrow.
                 </Text>
@@ -178,19 +185,15 @@ export default function BudgetScreen() {
             </TouchableOpacity>
           </View>
 
-          {/* Hero */}
+          {/* Hero - introduction  */}
           <View style={styles.intro}>
             <View style={styles.rowCenter}>
               <View style={styles.introIcon}>
                 <Ionicons name="cash-outline" size={38} color="#1677F2" />
               </View>
               <View style={styles.flexContainer}>
-                <Text style={styles.introTitle}>
-                  Monthly
-                </Text>
-                <Text style={styles.introAccent}>
-                  Budget
-                </Text>
+                <Text style={styles.introTitle}>Monthly</Text>
+                <Text style={styles.introAccent}>Budget</Text>
               </View>
             </View>
             <Text style={styles.introDescription}>
@@ -203,17 +206,11 @@ export default function BudgetScreen() {
             <View style={styles.budgetHeader}>
               <View style={styles.rowCenter}>
                 <View style={styles.budgetIcon}>
-                  <Text style={styles.currencyIconText}>
-                    ₱
-                  </Text>
+                  <Text style={styles.currencyIconText}>₱</Text>
                 </View>
                 <View>
-                  <Text style={styles.budgetTitle}>
-                    Budget Amount
-                  </Text>
-                  <Text style={styles.monthLabel}>
-                    {currentMonthLabel}
-                  </Text>
+                  <Text style={styles.budgetTitle}>Budget Amount</Text>
+                  <Text style={styles.monthLabel}>{currentMonthLabel}</Text>
                 </View>
               </View>
             </View>
@@ -221,15 +218,11 @@ export default function BudgetScreen() {
             {loadingBudget ? (
               <View style={styles.loadingBox}>
                 <ActivityIndicator size="small" color="#1677F2" />
-                <Text style={styles.loadingText}>
-                  Loading budget...
-                </Text>
+                <Text style={styles.loadingText}>Loading budget...</Text>
               </View>
             ) : (
               <View style={styles.budgetInputRow}>
-                <Text style={styles.currencySymbol}>
-                  ₱
-                </Text>
+                <Text style={styles.currencySymbol}>₱</Text>
                 <View style={styles.inputDivider} />
                 {/* Budget amount input field */}
                 <TextInput
@@ -252,7 +245,12 @@ export default function BudgetScreen() {
             </Text>
             {/* Save or navigation button */}
             <TouchableOpacity
-              style={[styles.saveBudgetButton, saving || loadingBudget ? styles.disabledButton : styles.enabledButton]}
+              style={[
+                styles.saveBudgetButton,
+                saving || loadingBudget
+                  ? styles.disabledButton
+                  : styles.enabledButton,
+              ]}
               onPress={handleSave}
               disabled={saving || loadingBudget}
               activeOpacity={0.85}
@@ -262,16 +260,12 @@ export default function BudgetScreen() {
               {saving ? (
                 <>
                   <ActivityIndicator size="small" color="#FFFFFF" />
-                  <Text style={styles.savingText}>
-                    Saving...
-                  </Text>
+                  <Text style={styles.savingText}>Saving...</Text>
                 </>
               ) : (
                 <>
                   <Ionicons name="save-outline" size={22} color="#FFFFFF" />
-                  <Text style={styles.saveButtonText}>
-                    Save Budget
-                  </Text>
+                  <Text style={styles.saveButtonText}>Save Budget</Text>
                   <Ionicons name="arrow-forward" size={22} color="#FFFFFF" />
                 </>
               )}
@@ -302,64 +296,179 @@ export default function BudgetScreen() {
 const styles = StyleSheet.create({
   layout: { flex: 1, backgroundColor: "#F4F9FF" },
   flexContainer: { flex: 1 },
-  scrollContent: { flexGrow: 1, paddingHorizontal: 20, paddingTop: 20, paddingBottom: 40 },
-  topBar: { marginBottom: 28, flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  scrollContent: {
+    flexGrow: 1,
+    paddingHorizontal: 20,
+    paddingTop: 20,
+    paddingBottom: 40,
+  },
+  topBar: {
+    marginBottom: 28,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
   rowCenter: { flexDirection: "row", alignItems: "center" },
   topBarIcon: {
-    marginRight: 12, height: 48, width: 48, alignItems: "center", justifyContent: "center",
-    borderRadius: 16, backgroundColor: "#1677F2"
+    marginRight: 12,
+    height: 48,
+    width: 48,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 16,
+    backgroundColor: "#1677F2",
   },
   topBarTitle: { fontSize: 24, fontWeight: "800", color: "#071B46" },
-  topBarSubtitle: { marginTop: 2, fontSize: 14, lineHeight: 20, color: "#66758D" },
+  topBarSubtitle: {
+    marginTop: 2,
+    fontSize: 14,
+    lineHeight: 20,
+    color: "#66758D",
+  },
   settingsButton: {
-    height: 48, width: 48, alignItems: "center", justifyContent: "center", borderRadius: 9999,
-    borderWidth: 1, borderColor: "#E3EDF8", backgroundColor: "#FFFFFF"
+    height: 48,
+    width: 48,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 9999,
+    borderWidth: 1,
+    borderColor: "#E3EDF8",
+    backgroundColor: "#FFFFFF",
   },
   intro: { marginBottom: 28 },
   introIcon: {
-    marginRight: 16, height: 74, width: 74, alignItems: "center", justifyContent: "center",
-    borderRadius: 24, backgroundColor: "#EAF3FF"
+    marginRight: 16,
+    height: 74,
+    width: 74,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 24,
+    backgroundColor: "#EAF3FF",
   },
-  introTitle: { fontSize: 38, fontWeight: "800", lineHeight: 42, color: "#071B46" },
-  introAccent: { fontSize: 38, fontWeight: "800", lineHeight: 42, color: "#1677F2" },
-  introDescription: { marginTop: 20, maxWidth: 310, fontSize: 17, lineHeight: 28, color: "#586A84" },
-  budgetCard: { borderRadius: 28, borderWidth: 1, borderColor: "#E0EBF6", backgroundColor: "#FFFFFF", padding: 24 },
-  budgetHeader: { marginBottom: 20, flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  introTitle: {
+    fontSize: 38,
+    fontWeight: "800",
+    lineHeight: 42,
+    color: "#071B46",
+  },
+  introAccent: {
+    fontSize: 38,
+    fontWeight: "800",
+    lineHeight: 42,
+    color: "#1677F2",
+  },
+  introDescription: {
+    marginTop: 20,
+    maxWidth: 310,
+    fontSize: 17,
+    lineHeight: 28,
+    color: "#586A84",
+  },
+  budgetCard: {
+    borderRadius: 28,
+    borderWidth: 1,
+    borderColor: "#E0EBF6",
+    backgroundColor: "#FFFFFF",
+    padding: 24,
+  },
+  budgetHeader: {
+    marginBottom: 20,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
   budgetIcon: {
-    marginRight: 12, height: 48, width: 48, alignItems: "center", justifyContent: "center",
-    borderRadius: 9999, backgroundColor: "#DDEEFF"
+    marginRight: 12,
+    height: 48,
+    width: 48,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 9999,
+    backgroundColor: "#DDEEFF",
   },
   currencyIconText: { fontSize: 27, fontWeight: "800", color: "#12305D" },
   budgetTitle: { fontSize: 22, fontWeight: "800", color: "#071B46" },
   monthLabel: { marginTop: 2, fontSize: 12, lineHeight: 16, color: "#718096" },
   loadingBox: {
-    minHeight: 72, alignItems: "center", justifyContent: "center", borderRadius: 16, borderWidth: 1,
-    borderColor: "#D7E5F4", backgroundColor: "#F8FBFF"
+    minHeight: 72,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: "#D7E5F4",
+    backgroundColor: "#F8FBFF",
   },
   loadingText: { marginTop: 8, fontSize: 12, lineHeight: 16, color: "#718096" },
   budgetInputRow: {
-    flexDirection: "row", alignItems: "center", borderRadius: 16, borderWidth: 1,
-    borderColor: "#D7E5F4", backgroundColor: "#F8FBFF", paddingHorizontal: 16
+    flexDirection: "row",
+    alignItems: "center",
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: "#D7E5F4",
+    backgroundColor: "#F8FBFF",
+    paddingHorizontal: 16,
   },
-  currencySymbol: { marginRight: 12, fontSize: 25, fontWeight: "700", color: "#56667D" },
-  inputDivider: { marginRight: 12, height: 32, width: 1, backgroundColor: "#DCE8F5" },
-  budgetInput: { flex: 1, minHeight: 68, color: "#071B46", fontSize: 23, fontWeight: "600" },
+  currencySymbol: {
+    marginRight: 12,
+    fontSize: 25,
+    fontWeight: "700",
+    color: "#56667D",
+  },
+  inputDivider: {
+    marginRight: 12,
+    height: 32,
+    width: 1,
+    backgroundColor: "#DCE8F5",
+  },
+  budgetInput: {
+    flex: 1,
+    minHeight: 68,
+    color: "#071B46",
+    fontSize: 23,
+    fontWeight: "600",
+  },
   budgetHint: { marginTop: 12, fontSize: 12, lineHeight: 20, color: "#8794A8" },
   saveBudgetButton: {
-    marginTop: 20, minHeight: 58, flexDirection: "row", alignItems: "center",
-    justifyContent: "center", borderRadius: 16
+    marginTop: 20,
+    minHeight: 58,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 16,
   },
   disabledButton: { backgroundColor: "#7CB3F8" },
   enabledButton: { backgroundColor: "#1677F2" },
-  savingText: { marginLeft: 12, fontSize: 16, lineHeight: 24, fontWeight: "800", color: "#FFFFFF" },
-  saveButtonText: { marginHorizontal: 12, fontSize: 16, lineHeight: 24, fontWeight: "800", color: "#FFFFFF" },
+  savingText: {
+    marginLeft: 12,
+    fontSize: 16,
+    lineHeight: 24,
+    fontWeight: "800",
+    color: "#FFFFFF",
+  },
+  saveButtonText: {
+    marginHorizontal: 12,
+    fontSize: 16,
+    lineHeight: 24,
+    fontWeight: "800",
+    color: "#FFFFFF",
+  },
   tipCard: {
-    marginTop: 20, flexDirection: "row", alignItems: "flex-start", borderRadius: 22,
-    backgroundColor: "#EAF4FF", padding: 16
+    marginTop: 20,
+    flexDirection: "row",
+    alignItems: "flex-start",
+    borderRadius: 22,
+    backgroundColor: "#EAF4FF",
+    padding: 16,
   },
   tipIcon: {
-    marginRight: 12, marginTop: 2, height: 36, width: 36, alignItems: "center",
-    justifyContent: "center", borderRadius: 9999, backgroundColor: "#FFFFFF"
+    marginRight: 12,
+    marginTop: 2,
+    height: 36,
+    width: 36,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 9999,
+    backgroundColor: "#FFFFFF",
   },
   tipTitle: { fontWeight: "700", color: "#17335F" },
   tipText: { marginTop: 4, fontSize: 14, lineHeight: 20, color: "#66758D" },

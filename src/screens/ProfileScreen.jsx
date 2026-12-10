@@ -1,9 +1,21 @@
-import Background from "../components/Background";
 import { Ionicons } from "@expo/vector-icons";
-import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View, Alert, Keyboard, StyleSheet } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { useEffect, useState } from "react";
+import {
+  ActivityIndicator,
+  Alert,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import Background from "../components/Background";
 import { restoreSession } from "../storage/sessionStorage";
 import { updateUserName } from "../storage/userStorage";
 
@@ -133,9 +145,7 @@ export default function ProfileScreen() {
       >
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="small" color="#1677F2" />
-          <Text style={styles.loadingText}>
-            Loading profile...
-          </Text>
+          <Text style={styles.loadingText}>Loading profile...</Text>
         </View>
       </SafeAreaView>
     );
@@ -170,9 +180,7 @@ export default function ProfileScreen() {
               <Ionicons name="arrow-back" size={24} color="#1677F2" />
             </TouchableOpacity>
             <View style={styles.flexContainer}>
-              <Text style={styles.headerTitle}>
-                My Profile
-              </Text>
+              <Text style={styles.headerTitle}>My Profile</Text>
               <Text style={styles.headerSubtitle}>
                 Manage your account information
               </Text>
@@ -191,10 +199,7 @@ export default function ProfileScreen() {
             >
               {fullName.trim() || "PesoTrack User"}
             </Text>
-            <Text
-              numberOfLines={1}
-              style={styles.profileEmail}
-            >
+            <Text numberOfLines={1} style={styles.profileEmail}>
               {email || "No email available"}
             </Text>
           </View>
@@ -214,9 +219,7 @@ export default function ProfileScreen() {
                 accessibilityLabel="Email address"
               />
             </View>
-            <Text style={styles.fieldLabel}>
-              Full Name
-            </Text>
+            <Text style={styles.fieldLabel}>Full Name</Text>
             <View style={styles.nameField}>
               <Ionicons name="person-outline" size={21} color="#6EA8F4" />
               <View style={styles.inputDivider} />
@@ -236,18 +239,19 @@ export default function ProfileScreen() {
                 accessibilityLabel="Full name"
               />
             </View>
-            <Text style={styles.characterCount}>
-              {fullName.length}/80
-            </Text>
+            <Text style={styles.characterCount}>{fullName.length}/80</Text>
 
             {/* Save */}
             {/* Save or navigation button */}
             <TouchableOpacity
-              style={[styles.saveButton, saving
+              style={[
+                styles.saveButton,
+                saving
                   ? styles.savingButton
                   : hasChanges
                     ? styles.enabledButton
-                    : styles.disabledButton]}
+                    : styles.disabledButton,
+              ]}
               onPress={handleSave}
               disabled={saving || !hasChanges}
               activeOpacity={0.85}
@@ -260,9 +264,7 @@ export default function ProfileScreen() {
               {saving ? (
                 <>
                   <ActivityIndicator size="small" color="#FFFFFF" />
-                  <Text style={styles.savingText}>
-                    Saving...
-                  </Text>
+                  <Text style={styles.savingText}>Saving...</Text>
                 </>
               ) : (
                 <>
@@ -291,49 +293,143 @@ export default function ProfileScreen() {
 const styles = StyleSheet.create({
   layout: { flex: 1, backgroundColor: "#F4F9FF" },
   loadingContainer: { flex: 1, alignItems: "center", justifyContent: "center" },
-  loadingText: { marginTop: 12, fontSize: 14, lineHeight: 20, color: "#718096" },
+  loadingText: {
+    marginTop: 12,
+    fontSize: 14,
+    lineHeight: 20,
+    color: "#718096",
+  },
   flexContainer: { flex: 1 },
   scrollContent: { paddingHorizontal: 20, paddingTop: 20, paddingBottom: 40 },
   header: { marginBottom: 28, flexDirection: "row", alignItems: "center" },
   backButton: {
-    marginRight: 12, height: 48, width: 48, alignItems: "center", justifyContent: "center",
-    borderRadius: 16, borderWidth: 1, borderColor: "#E3EDF8", backgroundColor: "#FFFFFF"
+    marginRight: 12,
+    height: 48,
+    width: 48,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: "#E3EDF8",
+    backgroundColor: "#FFFFFF",
   },
   headerTitle: { fontSize: 26, fontWeight: "800", color: "#071B46" },
-  headerSubtitle: { marginTop: 2, fontSize: 14, lineHeight: 20, color: "#66758D" },
+  headerSubtitle: {
+    marginTop: 2,
+    fontSize: 14,
+    lineHeight: 20,
+    color: "#66758D",
+  },
   profileCard: {
-    marginBottom: 20, alignItems: "center", borderRadius: 26, borderWidth: 1,
-    borderColor: "#E3EDF8", backgroundColor: "#FFFFFF", padding: 20
+    marginBottom: 20,
+    alignItems: "center",
+    borderRadius: 26,
+    borderWidth: 1,
+    borderColor: "#E3EDF8",
+    backgroundColor: "#FFFFFF",
+    padding: 20,
   },
   avatar: {
-    height: 80, width: 80, alignItems: "center", justifyContent: "center", borderRadius: 9999,
-    backgroundColor: "#EAF3FF"
+    height: 80,
+    width: 80,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 9999,
+    backgroundColor: "#EAF3FF",
   },
-  profileName: { marginTop: 16, maxWidth: "100%", fontSize: 22, fontWeight: "800", color: "#071B46" },
-  profileEmail: { marginTop: 4, maxWidth: "100%", fontSize: 14, lineHeight: 20, color: "#718096" },
-  form: { borderRadius: 26, borderWidth: 1, borderColor: "#E3EDF8", backgroundColor: "#FFFFFF", padding: 20 },
-  fieldLabel: { marginBottom: 8, fontSize: 14, lineHeight: 20, fontWeight: "700", color: "#17335F" },
+  profileName: {
+    marginTop: 16,
+    maxWidth: "100%",
+    fontSize: 22,
+    fontWeight: "800",
+    color: "#071B46",
+  },
+  profileEmail: {
+    marginTop: 4,
+    maxWidth: "100%",
+    fontSize: 14,
+    lineHeight: 20,
+    color: "#718096",
+  },
+  form: {
+    borderRadius: 26,
+    borderWidth: 1,
+    borderColor: "#E3EDF8",
+    backgroundColor: "#FFFFFF",
+    padding: 20,
+  },
+  fieldLabel: {
+    marginBottom: 8,
+    fontSize: 14,
+    lineHeight: 20,
+    fontWeight: "700",
+    color: "#17335F",
+  },
   emailField: {
-    marginBottom: 20, flexDirection: "row", alignItems: "center", borderRadius: 16, borderWidth: 1,
-    borderColor: "#D7E5F4", backgroundColor: "#F3F6FA", paddingHorizontal: 16
+    marginBottom: 20,
+    flexDirection: "row",
+    alignItems: "center",
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: "#D7E5F4",
+    backgroundColor: "#F3F6FA",
+    paddingHorizontal: 16,
   },
-  inputDivider: { marginHorizontal: 12, height: 28, width: 1, backgroundColor: "#DCE8F5" },
+  inputDivider: {
+    marginHorizontal: 12,
+    height: 28,
+    width: 1,
+    backgroundColor: "#DCE8F5",
+  },
   emailInput: { flex: 1, minHeight: 54, color: "#66758D", fontSize: 16 },
   nameField: {
-    flexDirection: "row", alignItems: "center", borderRadius: 16, borderWidth: 1,
-    borderColor: "#D7E5F4", backgroundColor: "#F8FBFF", paddingHorizontal: 16
+    flexDirection: "row",
+    alignItems: "center",
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: "#D7E5F4",
+    backgroundColor: "#F8FBFF",
+    paddingHorizontal: 16,
   },
   nameInput: { flex: 1, minHeight: 54, color: "#071B46", fontSize: 16 },
-  characterCount: { marginTop: 8, textAlign: "right", fontSize: 12, lineHeight: 16, color: "#94A3B8" },
+  characterCount: {
+    marginTop: 8,
+    textAlign: "right",
+    fontSize: 12,
+    lineHeight: 16,
+    color: "#94A3B8",
+  },
   saveButton: {
-    marginTop: 20, minHeight: 56, flexDirection: "row", alignItems: "center",
-    justifyContent: "center", borderRadius: 16
+    marginTop: 20,
+    minHeight: 56,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 16,
   },
   savingButton: { backgroundColor: "#7CB3F8" },
   enabledButton: { backgroundColor: "#1677F2" },
   disabledButton: { backgroundColor: "#B7D3F7" },
-  savingText: { marginLeft: 12, fontSize: 16, lineHeight: 24, fontWeight: "800", color: "#FFFFFF" },
-  saveButtonText: { marginHorizontal: 12, fontSize: 16, lineHeight: 24, fontWeight: "800", color: "#FFFFFF" },
+  savingText: {
+    marginLeft: 12,
+    fontSize: 16,
+    lineHeight: 24,
+    fontWeight: "800",
+    color: "#FFFFFF",
+  },
+  saveButtonText: {
+    marginHorizontal: 12,
+    fontSize: 16,
+    lineHeight: 24,
+    fontWeight: "800",
+    color: "#FFFFFF",
+  },
   footer: { marginTop: 24, alignItems: "center" },
-  footerText: { fontSize: 14, lineHeight: 20, fontWeight: "500", fontStyle: "italic", color: "#79A9DB" },
+  footerText: {
+    fontSize: 14,
+    lineHeight: 20,
+    fontWeight: "500",
+    fontStyle: "italic",
+    color: "#79A9DB",
+  },
 });
